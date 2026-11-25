@@ -396,7 +396,7 @@ do
 	local game = newGame({ race = "Troll" })
 	local box = game:editBox()
 
-	check("toc lists fourteen files", #game.files, 14)
+	check("toc lists fifteen files", #game.files, 15)
 	check("troll: on by default", game.ns.IsActive(), true)
 	check("troll: greeted once", #game.printed, 1)
 
@@ -491,7 +491,7 @@ do
 	check("panel registered", game.registeredCategory == game.category and game.category.name, "Juju")
 	local count = 0
 	for _ in pairs(settings) do count = count + 1 end
-	check("panel has every setting", count, 12 + #game.ns.CHANNELS)
+	check("panel has every setting", count, 13 + #game.ns.CHANNELS)
 	check("panel has two headers", #game.layout.initializers, 2)
 
 	check("active box starts ticked for a troll", settings.JUJU_ACTIVE.get(), true)
@@ -1991,6 +1991,262 @@ do
 	check("taken: the others are there", game.env.SLASH_JUJU_EMOTE_VOODOO1, "/voodoo")
 end
 
+-- The emote ring by the portrait: geometry on its own first.
+do
+	local game = newGame({ race = "Troll" })
+	local ns = game.ns
+	local function near(a, b) return math.abs(a - b) < 0.01 end
+	local x, y = ns.RingButtonOffset(270)
+	check("ring: button sits straight below the portrait", near(x, 0) and near(y, -36), true)
+	x, y = ns.RingButtonOffset(180)
+	check("ring: or to the left", near(x, -36) and near(y, 0), true)
+	check("ring: one button sits close", ns.RingRadius(1), 46)
+	check("ring: six spread out so they do not overlap", ns.RingRadius(6) > 53 and ns.RingRadius(6) < 54, true)
+	check("ring: five fit the closest ring", ns.RingRadius(5), 46)
+	check("ring: fanned across half a circle", table.concat(ns.RingAngles(6, 270), " "), "360 324 288 252 216 180")
+	check("ring: one button points straight out", table.concat(ns.RingAngles(1, 90), " "), "90")
+	check("ring: angle to a point above", ns.RingAngleTo(0, 0, 0, 10), 90)
+	check("ring: angle to a point to the left", ns.RingAngleTo(0, 0, -10, 0), 180)
+	check("ring: angles are never negative", ns.RingAngleTo(0, 0, 0, -10), 270)
+end
+
+-- The ring in the game.
+do
+	local game = newGame({ race = "Troll", name = "Zanjin" })
+	local ns = game.ns
+	local chat = game:editBox()
+	local button, ring, slots = ns.RingParts()
+	local portrait = game.env.PlayerFrame.PlayerFrameContainer.PlayerPortrait
+	local function lastSent() return game.sent[#game.sent] and game.sent[#game.sent].text end
+	local function shownSlots()
+		local list = {}
+		for _, made in ipairs(slots) do
+			if made:IsShown() then list[#list + 1] = made.emote end
+		end
+		return table.concat(list, " ")
+	end
+
+	check("ring: on by default", game.env.JujuDB.ring, true)
+	check("ring: the button is made", button ~= nil and button.name, "JujuRingButton")
+	check("ring: sits on the player frame", button.parent, game.env.PlayerFrame)
+	check("ring: anchored to the portrait", button.point[1] == "CENTER" and button.point[2] == portrait, true)
+	check("ring: below it to begin with", math.abs(button.point[4]) < 0.01 and math.abs(button.point[5] + 36) < 0.01, true)
+	check("ring: shown for a troll", button:IsShown(), true)
+	check("ring: closed to begin with", ring:IsShown(), false)
+	check("ring: Escape closes it", game.env.UISpecialFrames[#game.env.UISpecialFrames], "JujuRingFrame")
+	check("ring: Blizzard's round button parts", button.Icon.texture, "Interface\\Icons\\Racial_Troll_Berserk")
+
+	-- open it
+	button:click()
+	check("ring: click opens it", ring:IsShown(), true)
+	check("ring: six emotes to begin with", shownSlots(), "voodoo mon hex bones mojo loa")
+	check("ring: each with its own picture", slots[1].Icon.texture, "Interface\\Icons\\Spell_Shadow_Charm")
+	check("ring: first one to the right", slots[1].point[4] .. "," .. slots[1].point[5], "53,0")
+	check("ring: last one to the left", slots[6].point[4] .. "," .. slots[6].point[5], "-53,0")
+	local below = true
+	for index = 1, 6 do
+		if slots[index].point[5] > 0 then below = false end
+	end
+	check("ring: fans out away from the portrait", below, true)
+	slots[1]:run("OnEnter")
+	slots[1]:run("OnLeave")
+	button:click()
+	check("ring: click again closes it", ring:IsShown(), false)
+
+	-- doing an emote
+	button:click()
+	slots[1]:click()
+	check("ring: click does the emote", lastSent(), 'wiggles his fingers mysteriously. "Stay away from da voodoo, mon."')
+	check("ring: sent as an emote", game.sent[#game.sent].chatType, "EMOTE")
+	check("ring: and closes", ring:IsShown(), false)
+	game.target = "Rokhan"
+	button:click()
+	slots[2]:click()
+	check("ring: aimed at your target", lastSent(), 'nods slowly at Rokhan. "Ya, mon. We be cool."')
+	game.target = nil
+
+	-- choosing an emote for one slot: right-click it
+	button:click()
+	slots[3]:click("RightButton")
+	local menu = game.menu
+	check("ring: right-click opens a menu", menu ~= nil and menu.owner, slots[3])
+	check("ring: the menu says which slot", menu.root.entries[1].text, "Slot 3: /hex")
+	local radios, picked = {}, nil
+	for _, entry in ipairs(menu.root.entries) do
+		if entry.kind == "radio" then
+			radios[#radios + 1] = entry
+			if entry.isSelected() then picked = entry.data end
+		end
+	end
+	check("ring: every emote, and empty", #radios, #ns.EmoteNames() + 1)
+	check("ring: the current one ticked", picked, "hex")
+	for _, entry in ipairs(radios) do
+		if entry.data == "chill" then entry.select() end
+	end
+	check("ring: saved", game.env.JujuDB.ringSlots[3], "chill")
+	check("ring: the ring shows it straight away", shownSlots(), "voodoo mon chill bones mojo loa")
+	check("ring: with its picture", slots[3].Icon.texture, "Interface\\Icons\\Spell_Nature_Sleep")
+	radios[#radios].select() -- empty
+	check("ring: an empty slot", game.env.JujuDB.ringSlots[3], "")
+	check("ring: is left out", shownSlots(), "voodoo mon bones mojo loa")
+	check("ring: five sit closer in", slots[1].point[4], 46)
+	check("ring: the buttons after it keep their own slot", (function() slots[3]:click("RightButton") return game.menu.root.entries[1].text end)(), "Slot 4: /bones")
+
+	-- the Juju button's menu: every slot, and the way out
+	button:click("RightButton")
+	menu = game.menu
+	check("ring: right-click the button for every slot", menu.root.entries[1].text, "Juju emote ring")
+	check("ring: closes the ring", ring:IsShown(), false)
+	local slotMenus = {}
+	for _, entry in ipairs(menu.root.entries) do
+		if entry.kind == "button" and entry.text:match("^Slot") then slotMenus[#slotMenus + 1] = entry end
+	end
+	check("ring: six slots", #slotMenus, 6)
+	check("ring: the empty one says so", slotMenus[3].text, "Slot 3: empty")
+	ns.SaveOwnEmote("frog", "pulls a frog out of {his} pocket.", "throws a frog at {target}.")
+	button:click("RightButton")
+	for _, entry in ipairs(game.menu.root.entries) do
+		if entry.text == "Slot 3: empty" then
+			for _, choice in ipairs(entry.entries) do
+				if choice.data == "frog" then choice.select() end
+			end
+		end
+	end
+	check("ring: your own emotes can go in", game.env.JujuDB.ringSlots[3], "frog")
+	button:click()
+	check("ring: and show up", shownSlots(), "voodoo mon frog bones mojo loa")
+	check("ring: with the picture for your own", slots[3].Icon.texture, "Interface\\Icons\\INV_Misc_Note_01")
+	slots[3]:click()
+	check("ring: your own emote works", lastSent(), "pulls a frog out of his pocket.")
+	ns.RemoveOwnEmote("frog")
+	button:click()
+	check("ring: a removed emote drops out", shownSlots(), "voodoo mon bones mojo loa")
+	button:click()
+
+	button:click("RightButton")
+	for _, entry in ipairs(game.menu.root.entries) do
+		if entry.text == "Open the Emotes page" then entry.click() end
+	end
+	check("ring: menu opens the Emotes page", game.env.JujuBoxFrame:IsShown() and ns.BoxPage(), "emotes")
+	button:click("RightButton")
+	for _, entry in ipairs(game.menu.root.entries) do
+		if entry.text == "Hide this button" then entry.click() end
+	end
+	check("ring: menu hides the button", button:IsShown(), false)
+	check("ring: and remembers", game.env.JujuDB.ring, false)
+
+	-- the setting, the slash command, and troll speech
+	game.settings.JUJU_RING.set(true)
+	check("ring: setting shows it", button:IsShown(), true)
+	game.settings.JUJU_RING.set(false)
+	check("ring: setting hides it", button:IsShown(), false)
+	chat:say("/juju ring")
+	check("ring: /juju ring brings it back", button:IsShown(), true)
+	chat:say("/juju ring off")
+	check("ring: /juju ring off", button:IsShown(), false)
+	chat:say("/juju ring on")
+	button:click()
+	chat:say("/juju off")
+	check("ring: hidden while troll speech is off", button:IsShown(), false)
+	check("ring: and closed", ring:IsShown(), false)
+	chat:say("/juju on")
+	check("ring: back with troll speech", button:IsShown(), true)
+
+	-- clicking anywhere else closes it
+	button:click()
+	game:fire("GLOBAL_MOUSE_DOWN", "LeftButton")
+	check("ring: a click elsewhere closes it", ring:IsShown(), false)
+	button:click()
+	slots[1].mouseOver = true
+	game:fire("GLOBAL_MOUSE_DOWN", "LeftButton")
+	check("ring: a click on it does not", ring:IsShown(), true)
+	slots[1].mouseOver = nil
+	game.menuOpen = true
+	game:fire("GLOBAL_MOUSE_DOWN", "LeftButton")
+	check("ring: nor a click in its menu", ring:IsShown(), true)
+	game.menuOpen = nil
+	button.mouseOver = true
+	game:fire("GLOBAL_MOUSE_DOWN", "LeftButton")
+	check("ring: nor on the Juju button", ring:IsShown(), true)
+	button.mouseOver = nil
+	button:click()
+
+	-- dragging it round the portrait (centre 200, 540)
+	button:run("OnEnter")
+	button:run("OnLeave")
+	button:click()
+	button:run("OnDragStart")
+	check("ring: dragging closes the ring", ring:IsShown(), false)
+	check("ring: and follows the mouse", button.scripts.OnUpdate ~= nil, true)
+	game.cursor = { 120, 540 }
+	button:run("OnUpdate")
+	check("ring: to the left of the portrait", game.env.JujuDB.ringAngle, 180)
+	check("ring: moved there", math.abs(button.point[4] + 36) < 0.01 and math.abs(button.point[5]) < 0.01, true)
+	game.cursor = { 200, 640 }
+	button:run("OnDragStop")
+	check("ring: let go above it", game.env.JujuDB.ringAngle, 90)
+	check("ring: stops following", button.scripts.OnUpdate, nil)
+	button:click()
+	local up = true
+	for index = 1, 6 do
+		if slots[index]:IsShown() and slots[index].point[5] < 0 then up = false end
+	end
+	check("ring: fans out upwards from there", up, true)
+	button:click()
+
+	-- near the bottom of the screen, it fans towards the middle instead
+	game.env.JujuDB.ringAngle = 270
+	button.center = { 200, 20 }
+	button:click()
+	local angles = ns.RingAngles(5, ns.RingAngleTo(200, 20, 960, 540))
+	check("ring: turned towards the middle of the screen", slots[1].point[4] .. "," .. slots[1].point[5],
+		math.floor(46 * math.cos(math.rad(angles[1])) + 0.5) .. "," .. math.floor(46 * math.sin(math.rad(angles[1])) + 0.5))
+	button:click()
+	button.center = nil
+
+	-- remembered next time
+	local again = newGame({ race = "Troll", saved = { JujuDB = game.env.JujuDB, JujuCharDB = game.env.JujuCharDB } })
+	local againButton = again.ns.RingParts()
+	check("ring: place remembered", math.abs(againButton.point[5] - 36 * math.sin(math.rad(270))) < 0.01, true)
+	check("ring: slots remembered", again.env.JujuDB.ringSlots[1] .. " " .. again.env.JujuDB.ringSlots[2], "voodoo mon")
+	check("ring: a removed emote keeps its slot, in case it comes back", again.env.JujuDB.ringSlots[3], "frog")
+	check("ring: but is not shown", #again.ns.RingEmotes(), 5)
+end
+
+-- Saved slots: an empty one stays empty, missing ones get the defaults.
+do
+	local game = newGame({ race = "Troll", saved = {
+		JujuDB = { ringSlots = { "", "chill" } }, JujuCharDB = { greeted = true },
+	} })
+	check("ring saved: empty stays empty", game.env.JujuDB.ringSlots[1], "")
+	check("ring saved: a choice stays", game.env.JujuDB.ringSlots[2], "chill")
+	check("ring saved: the rest filled in", game.env.JujuDB.ringSlots[3], "hex")
+	check("ring saved: so five on show", #game.ns.RingEmotes(), 5)
+	check("ring saved: an unknown emote is refused", game.ns.SetRingSlot(1, "nonsense"), false)
+	check("ring saved: a slot that does not exist is refused", game.ns.SetRingSlot(7, "oi"), false)
+end
+
+-- Not a troll: no button. No menus: right-click steps through the emotes.
+-- No player frame: the button still works, near the top left.
+do
+	local human = newGame({ race = "Human" })
+	check("ring: hidden when not talking troll", (human.ns.RingParts()):IsShown(), false)
+
+	local game = newGame({ race = "Troll", noMenus = true })
+	local button, ring, slots = game.ns.RingParts()
+	button:click()
+	slots[1]:click("RightButton")
+	check("ring: without menus, right-click picks the next emote", game.env.JujuDB.ringSlots[1], "mon")
+	slots[1]:click("RightButton")
+	check("ring: and the next", game.env.JujuDB.ringSlots[1], "hex")
+	button:click("RightButton")
+	check("ring: the button opens the Emotes page instead", game.ns.BoxPage(), "emotes")
+
+	local bare = newGame({ race = "Troll", playerFrame = false })
+	local bareButton = bare.ns.RingParts()
+	check("ring: without a player frame", bareButton.parent == bare.env.UIParent and bareButton.point[1], "TOPLEFT")
+end
+
 -- The addon adds only the globals it means to.
 do
 	local game = newGame({ race = "Troll" })
@@ -2002,6 +2258,7 @@ do
 		Juju_OnAddonCompartmentEnter = true, Juju_OnAddonCompartmentLeave = true,
 		BINDING_NAME_JUJU_BOX = true, BINDING_NAME_JUJU_TOGGLE_CHANNELS = true,
 		Juju_ToggleBox = true, Juju_ToggleChannels = true, RoleplayAccents = true,
+		JujuRingButton = true, JujuRingFrame = true,
 	}
 	for _, emote in ipairs(game.ns.Lexicon.emoteOrder) do
 		expected["SLASH_JUJU_EMOTE_" .. string.upper(emote) .. "1"] = true

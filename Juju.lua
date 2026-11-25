@@ -49,6 +49,9 @@ local DEFAULTS = {
 	knownPlaces = {}, -- zones and subzones visited: name -> true
 	people = {},     -- guildmates' and friends' names, never Jujuified
 	myEmotes = {},   -- your own emotes: name -> { text = ..., target = ... }
+	ring = true,     -- the emote ring button on your portrait (Ring.lua)
+	ringAngle = 270, -- where that button sits round the portrait: 270 is straight below
+	ringSlots = { "voodoo", "mon", "hex", "bones", "mojo", "loa" }, -- "" is an empty slot
 }
 ns.DEFAULTS = DEFAULTS
 
@@ -228,6 +231,9 @@ RoleplayAccents[ADDON] = {
 function ns.Refresh()
 	if ns.RefreshPreview then
 		ns.RefreshPreview()
+	end
+	if ns.RefreshRing then
+		ns.RefreshRing()
 	end
 	if ns.RefreshBox then
 		ns.RefreshBox()
@@ -677,6 +683,7 @@ local function printHelp()
 	Print("/juju places - the same for place names")
 	Print("/juju voice - what kind of troll this character is: darkspear, sistah, witchdoctor, headhunter, shadowhunter or zandalari")
 	Print("/juju emotes - list the troll emotes: /voodoo, /mon, /hex, /bones and more")
+	Print("/juju ring - show or hide the emote ring button on your portrait")
 	Print("/juju names - how many guildmates' and friends' names Juju keeps safe")
 	Print("/juju questie - say Questie's party announcements in troll (on or off)")
 	Print("/juju word gold = shinies, /juju keep Zanjin, /juju forget gold, /juju words - your own words (also in the Juju box)")
@@ -759,6 +766,20 @@ local function handleSlash(message)
 			or "Creature names are left as they are. (/juju creatures on to Jujuify them)")
 		if ns.DescribeCreatures then
 			Print(ns.DescribeCreatures())
+		end
+	elseif command == "ring" then
+		local value = strlower(rest)
+		if value == "on" or value == "off" then
+			ns.SetRingShown(value == "on")
+		else
+			ns.SetRingShown(not ns.db.ring)
+		end
+		if not ns.db.ring then
+			Print("Emote ring hidden. (/juju ring to bring it back)")
+		elseif ns.IsActive() then
+			Print("Emote ring on: click the Juju button on your portrait. Right-click it to choose the emotes, drag it to move it.")
+		else
+			Print("Emote ring on, but troll speech is off on this character, so the button is hidden. Type /juju on.")
 		end
 	elseif command == "questie" then
 		local value = strlower(rest)
@@ -916,6 +937,9 @@ frame:SetScript("OnEvent", function(self, event, ...)
 		end
 		if ns.BuildOptions then
 			ns.BuildOptions()
+		end
+		if ns.BuildRing then
+			ns.BuildRing()
 		end
 		-- Say hello once per character, so nobody wonders why it is quiet.
 		if not JujuCharDB.greeted then

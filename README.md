@@ -200,6 +200,16 @@ The bottom of the Emotes page makes your own. Give it a name (it becomes `/name`
 
 `{target}` is who you aim at and `{his}` becomes her for a female character. Leave the last line empty to use the same line either way. Your emotes get a teal button, `/name` (unless the game or another addon already has it) and `/juju emote name`. Your emotes are also listed at the bottom of the page: click one to change it, or its red X to remove it (right-clicking its button works too). You can keep up to 12, and they work on every character.
 
+### The emote ring
+
+A small round Juju button sits on the edge of your character portrait. Click it and six emote buttons fan out around it, away from the portrait. Click one to do that emote, aimed at your target if you have one. The ring closes after an emote, with Escape, or when you click anywhere else.
+
+- **Choose the emotes:** right-click a button in the ring to put a different emote there, or right-click the Juju button to set all six at once. Juju's emotes and your own can go in, and any slot can be left empty if you would rather have five or fewer.
+- **Move it:** drag the Juju button and it slides round the edge of the portrait. The ring always fans out away from the portrait, or towards the middle of the screen if it would run off the edge.
+- **Hide it:** untick **Emote ring by your portrait** in the settings, choose "Hide this button" from its right-click menu, or type `/juju ring`. The button is also hidden while troll speech is off on a character, so with Krump installed too, your Orcs get Krump's ring and your Trolls get Juju's.
+
+It starts with `/voodoo`, `/mon`, `/hex`, `/bones`, `/mojo` and `/loa`. Your choice and the button's place are saved for all your characters.
+
 ## People you know
 
 Juju never changes the names of your guildmates, your friends, or the characters your Battle.net friends are playing, even when they are not nearby and even when a name matches a creature or a place. Typed in small letters, a name stays as typed unless it is also an ordinary word: "rokhan" stays rokhan, but "the hunter" is still da beast-tama. The names are remembered between sessions; `/juju names` says how many.
@@ -287,6 +297,7 @@ Under Options > AddOns > Juju:
 - **Mangle names too.** Normally a capitalised word in the middle of a sentence is treated as a name and kept, so Thrall stays Thrall. Switch this on and he becomes Trall.
 - **Show the troll version while typing.** The preview line above the chat box.
 - **Show Troll or Plain on the chat line.** The clickable tag beside the preview.
+- **Emote ring by your portrait.** The Juju button on your portrait that opens a ring of emotes.
 - **Where to talk troll.** One switch per kind of chat. Say, yell, emote, party, raid, guild and whisper start on. Battle.net whispers, General, Trade, LookingForGroup and the other numbered channels start off.
 
 The same switches work from chat: `/juju guild off`, `/juju trade on`.

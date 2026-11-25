@@ -121,6 +121,12 @@ function ns.BuildOptions()
 		function() return db.tag end,
 		function(value) db.tag = value end)
 
+	checkbox("JUJU_RING", "Emote ring by your portrait",
+		"Puts a small Juju button on the edge of your character portrait. Click it and your emotes fan out around it, ready to click. Right-click it to choose which six, and drag it to move it round the portrait. Shown while troll speech is on for this character.",
+		ns.DEFAULTS.ring,
+		function() return db.ring end,
+		function(value) db.ring = value end)
+
 	header("Where to talk troll")
 
 	local NUMBERED = { general = true, trade = true, lfg = true, other = true }

@@ -663,10 +663,12 @@ L.voiceOrder = { "darkspear", "sistah", "witchdoctor", "headhunter", "shadowhunt
 -- line for both or { text = ..., target = ... }.
 -- If the game or another addon already uses one of these commands, Juju
 -- leaves it alone; /juju emote <name> always works.
+-- icon is the picture on its button in the emote ring.
 ---------------------------------------------------------------------------
 
 L.emotes = {
 	voodoo = {
+		icon = "Interface\\Icons\\Spell_Shadow_Charm", -- for the emote ring (Ring.lua)
 		text = 'wiggles {his} fingers mysteriously. "Stay away from da voodoo, mon."',
 		target = 'wiggles {his} fingers at {target}. "Ya best stay away from da voodoo, mon."',
 		voices = {
@@ -676,6 +678,7 @@ L.emotes = {
 		},
 	},
 	mon = {
+		icon = "Interface\\Icons\\Spell_Nature_Rejuvenation", -- for the emote ring (Ring.lua)
 		text = 'leans back, all easy-like. "Ya, mon."',
 		target = 'nods slowly at {target}. "Ya, mon. We be cool."',
 		voices = {
@@ -684,6 +687,7 @@ L.emotes = {
 		},
 	},
 	hex = {
+		icon = "Interface\\Icons\\Spell_Shadow_CurseOfSargeras", -- for the emote ring (Ring.lua)
 		text = 'traces a crooked sign in the air and mutters a hex.',
 		target = 'points a long finger at {target} and mutters a nasty little hex. "Ribbit, mon."',
 		voices = {
@@ -691,6 +695,7 @@ L.emotes = {
 		},
 	},
 	bones = {
+		icon = "Interface\\Icons\\INV_Misc_Bone_HumanSkull_01", -- for the emote ring (Ring.lua)
 		text = 'casts a handful of bones on the ground and studies them closely. "Hmm."',
 		target = 'casts a handful of bones at {target}\'s feet. "Da bones say ya be in trouble, mon."',
 		voices = {
@@ -698,10 +703,12 @@ L.emotes = {
 		},
 	},
 	mojo = {
+		icon = "Interface\\Icons\\Spell_Nature_UndyingStrength", -- for the emote ring (Ring.lua)
 		text = 'rolls {his} shoulders and feels the mojo flowing.',
 		target = 'sends a little mojo {target}\'s way. "Dere ya go, mon. Good mojo."',
 	},
 	tusks = {
+		icon = "Interface\\Icons\\INV_Misc_Horn_01", -- for the emote ring (Ring.lua)
 		text = 'polishes {his} tusks with great care.',
 		target = 'bares {his} tusks at {target} in a wide grin.',
 		voices = {
@@ -709,14 +716,17 @@ L.emotes = {
 		},
 	},
 	loa = {
+		icon = "Interface\\Icons\\Spell_Nature_SpiritWolf", -- for the emote ring (Ring.lua)
 		text = 'raises {his} arms to the sky. "Da Loa be wit\' us!"',
 		target = 'asks the Loa to watch over {target}. "Spirits be wit\' ya, mon."',
 	},
 	bwonsamdi = {
+		icon = "Interface\\Icons\\Spell_Shadow_RaiseDead", -- for the emote ring (Ring.lua)
 		text = 'shivers. "Bwonsamdi be callin\' for somebody... not me, mon."',
 		target = 'grins at {target}. "Bwonsamdi be waitin\' for ya, mon."',
 	},
 	chill = {
+		icon = "Interface\\Icons\\Spell_Nature_Sleep", -- for the emote ring (Ring.lua)
 		text = 'kicks back and takes it easy. "No worries, mon."',
 		target = 'claps {target} on the shoulder. "Relax, mon. No worries."',
 		voices = {

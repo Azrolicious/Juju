@@ -143,7 +143,17 @@ function Mock.new(config)
 	-- opening the chat line with text in it, as shift-clicking a link does
 	env.ChatFrameUtil = { OpenChat = function(text) game.openedChat = text end }
 	env.GameTooltip = widget({ "SetOwner", "AddLine", "Show", "Hide" })
-	env.UIParent = {}
+	-- the screen: 1920 by 1080, at scale 1
+	env.UIParent = {
+		GetEffectiveScale = function() return 1 end,
+		GetWidth = function() return 1920 end,
+		GetHeight = function() return 1080 end,
+	}
+	-- where the mouse is, in screen pixels: set game.cursor = { x, y }
+	env.GetCursorPosition = function()
+		local cursor = game.cursor or { 0, 0 }
+		return cursor[1], cursor[2]
+	end
 	env.UISpecialFrames = {}
 	env.ChatFontNormal = {}
 
@@ -177,8 +187,18 @@ function Mock.new(config)
 
 	-- frames
 	local function region(methods)
-		local object = widget({ "SetPoint", "SetAllPoints", "ClearAllPoints", "SetSize", "SetWidth", "SetHeight" })
+		local object = widget({ "SetAllPoints", "SetSize", "SetWidth", "SetHeight", "AddMaskTexture" })
 		object.shown = true
+		-- the last point set, for tests: { point, relativeTo, relativePoint, x, y }
+		function object:SetPoint(...) self.point = { ... } end
+		function object:ClearAllPoints() self.point = nil end
+		-- where it is on screen: set .center = { x, y } to give it one
+		function object:GetCenter()
+			if self.center then
+				return self.center[1], self.center[2]
+			end
+		end
+		function object:GetEffectiveScale() return 1 end
 		function object:Show() self.shown = true end
 		function object:Hide() self.shown = false end
 		function object:SetShown(shown) self.shown = shown and true or false end
@@ -197,8 +217,13 @@ function Mock.new(config)
 			or error("mock does not know frame type " .. tostring(frameType))
 		local frame = region({
 			"SetFrameStrata", "SetToplevel", "SetClampedToScreen", "EnableMouse", "SetHyperlinksEnabled",
-			"SetMovable", "RegisterForDrag", "StartMoving", "StopMovingOrSizing",
+			"SetMovable", "RegisterForDrag", "StartMoving", "StopMovingOrSizing", "SetHighlightTexture",
 		})
+		-- set .mouseOver = true to have the mouse over it
+		function frame:IsMouseOver() return self.mouseOver == true end
+		function frame:CreateMaskTexture()
+			return region({ "SetTexture" })
+		end
 		frame.events, frame.scripts, frame.shown = {}, {}, true
 		frame.fontStrings = {}
 		frame.name, frame.frameType, frame.parent, frame.template = name, frameType, parent, template
@@ -237,7 +262,9 @@ function Mock.new(config)
 		end
 		function frame:GetWidth() return 400 end
 		function frame:CreateTexture()
-			return region({ "SetColorTexture", "SetTexture", "SetAtlas", "SetBlendMode", "SetAlpha", "SetVertexColor" })
+			local texture = region({ "SetColorTexture", "SetAtlas", "SetBlendMode", "SetAlpha", "SetVertexColor" })
+			function texture:SetTexture(path) self.texture = path end
+			return texture
 		end
 		function frame:CreateFontString()
 			local fontString = region({ "SetJustifyH", "SetJustifyV", "SetWordWrap", "SetTextColor" })
@@ -273,7 +300,6 @@ function Mock.new(config)
 			function frame:SetText(text) self.text = text end
 			function frame:GetText() return self.text end
 			function frame:RegisterForClicks() end
-			function frame:IsMouseOver() return false end
 			frame.enabled = true
 			function frame:SetEnabled(enabled) self.enabled = enabled and true or false end
 			function frame:IsEnabled() return self.enabled end
@@ -387,11 +413,65 @@ function Mock.new(config)
 	env.ScrollUtil = { InitScrollBoxListWithScrollBar = function(box, bar, view) box.view, box.scrollBar = view, bar end }
 	env.CreateDataProvider = function(items) return { items = items or {} } end
 
+	-- Blizzard's right-click menus. The last one opened is game.menu:
+	-- { owner = ..., root = ... }, and each entry in root.entries has a
+	-- kind (title, radio, button, divider) and text. A radio has
+	-- isSelected() and select(); a button has click() and entries of its
+	-- own when it opens a submenu.
+	local function menuDescription()
+		local description = { entries = {} }
+		function description:CreateTitle(text)
+			local entry = { kind = "title", text = text }
+			self.entries[#self.entries + 1] = entry
+			return entry
+		end
+		function description:CreateRadio(text, isSelected, setSelected, data)
+			local entry = { kind = "radio", text = text, data = data }
+			function entry.isSelected() return isSelected(data) end
+			function entry.select() setSelected(data) end
+			self.entries[#self.entries + 1] = entry
+			return entry
+		end
+		function description:CreateButton(text, callback)
+			local entry = menuDescription()
+			entry.kind, entry.text = "button", text
+			function entry.click() if callback then callback() end end
+			self.entries[#self.entries + 1] = entry
+			return entry
+		end
+		function description:CreateDivider()
+			self.entries[#self.entries + 1] = { kind = "divider" }
+		end
+		return description
+	end
+	if not config.noMenus then
+		env.MenuUtil = { CreateContextMenu = function(owner, generator)
+			local root = menuDescription()
+			generator(owner, root)
+			game.menu = { owner = owner, root = root }
+			return root
+		end }
+		-- set game.menuOpen = true while a menu is open
+		env.Menu = { GetManager = function()
+			return { GetOpenMenu = function() return game.menuOpen end }
+		end }
+	end
+
 	-- Blizzard's tab helpers
 	env.PanelTemplates_SetNumTabs = function(owner, count) owner.numTabs = count end
 	env.PanelTemplates_SetTab = function(owner, id) owner.selectedTab = id end
 
 	env.CreateSettingsListSectionHeaderInitializer = function(text) return { header = text } end
+
+	-- the game's player frame, with its portrait in the middle of the left
+	-- of the screen unless config.portraitAt = { x, y } says otherwise
+	if config.playerFrame ~= false then
+		env.PlayerFrame = env.CreateFrame("Button", "PlayerFrame", env.UIParent)
+		env.PlayerFrame.PlayerFrameContainer = env.CreateFrame("Frame", nil, env.PlayerFrame)
+		local portrait = env.PlayerFrame.PlayerFrameContainer:CreateTexture()
+		portrait.center = config.portraitAt or { 200, 540 }
+		env.PlayerFrame.PlayerFrameContainer.PlayerPortrait = portrait
+	end
 
 	-----------------------------------------------------------------------
 	-- Driving the game

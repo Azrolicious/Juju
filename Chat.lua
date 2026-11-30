@@ -73,7 +73,7 @@ EventRegistry:RegisterCallback("ChatFrame.OnEditBoxPreSendText", onPreSendText, 
 ---------------------------------------------------------------------------
 -- Above the chat line: the tag and the preview
 --
---   [ Troll ] Hey mon, da murlocs be comin' troo da wata!
+--   [ Troll ] 'Ey mon, da murlocs be comin' troo da wata!
 --   Say: Hey man, the murlocs are coming through the water!
 --
 -- The tag says how the channel you are typing in will come out, Troll or

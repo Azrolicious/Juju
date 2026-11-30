@@ -371,7 +371,22 @@ end
 
 -- Returns how many tokens the phrase starting at tokens[i] covers, and its
 -- troll form. Returns nil when no phrase starts there.
-local function matchPhrase(tokens, i, opts, index, own)
+-- "I" and "I'm" have a capital wherever they are, but the "me" they become
+-- only gets one where a sentence starts.
+local function isPronounI(lw)
+	return lw == "i" or sub(lw, 1, 2) == "i'"
+end
+
+local function pronounCase(case, state)
+	if case == "lower" then
+		return case
+	elseif state.shouting then
+		return "upper"
+	end
+	return state.atStart and "cap" or "lower"
+end
+
+local function matchPhrase(tokens, i, opts, index, own, state)
 	local list = index[tokens[i].lw]
 	if not list then
 		return nil
@@ -400,6 +415,16 @@ local function matchPhrase(tokens, i, opts, index, own)
 					matched = false
 				end
 			end
+			if matched and phrase.text then
+				-- "no problem, mon" typed as it is: the saying would add a
+				-- second mon, so it steps aside.
+				local lastWord = match(lower(phrase.text), "(%a+)%W*$")
+				local gap, after = tokens[last + 1], tokens[last + 2]
+				if lastWord and gap and not gap.lw and find(gap.text, "^[%s,]+$")
+					and after and after.lw == lastWord then
+					matched = false
+				end
+			end
 			if matched and phrase.keep then
 				-- kept exactly as typed
 				local typed = {}
@@ -421,6 +446,9 @@ local function matchPhrase(tokens, i, opts, index, own)
 					case = "upper"
 				elseif find(tokens[i].text, "^[A-Z]") then
 					case = "cap"
+				end
+				if state and isPronounI(tokens[i].lw) then
+					case = pronounCase(case, state)
 				end
 				return last - i + 1, applyCase(phrase.text, case)
 			end
@@ -455,6 +483,9 @@ local function translateWord(tokens, i, state, opts)
 	end
 
 	local case = caseOf(word)
+	if isPronounI(lw) then
+		case = pronounCase(case, state) -- "then I go" -> "den me go"
+	end
 
 	-- "No!" and "No, ..." become "Nah". "No way" and "no gold" stay put.
 	if lw == "no" then
@@ -677,10 +708,10 @@ local function translateSpeech(text, state, opts)
 			local used, phrase
 			if not token.troll then
 				if opts.words then
-					used, phrase = matchPhrase(tokens, i, opts, opts.words.phrases, true)
+					used, phrase = matchPhrase(tokens, i, opts, opts.words.phrases, true, state)
 				end
 				if not used and token.own == nil then
-					used, phrase = matchPhrase(tokens, i, opts, phraseIndex)
+					used, phrase = matchPhrase(tokens, i, opts, phraseIndex, nil, state)
 				end
 			end
 			local piece, last
@@ -724,7 +755,8 @@ local function translateQuotes(text, state, opts)
 end
 
 local function translateMessage(text, opts)
-	local state = { atStart = true, inQuote = false }
+	local state = { atStart = true, inQuote = false,
+		shouting = find(text, "%u") ~= nil and not find(text, "%l") }
 	local speech = opts.quotesOnly and translateQuotes or translateSpeech
 	local out = {}
 	local pos, len = 1, #text
@@ -786,11 +818,11 @@ local function flourish(out, typed, roll, voice)
 	if roll % 100 >= ((voice and voice.chance) or T.FLOURISH_CHANCE) then
 		return out
 	end
-	-- A single word, or one that already says "mon" or starts with "hey", is
+	-- A single word, or one that already says "mon" or starts with "'ey", is
 	-- left be.
 	local _, wordCount = gsub(out, "%a+", "")
 	local lowered = lower(out)
-	if wordCount < 2 or hasMon(lowered) or find(lowered, "^%W*hey%f[%A]") then
+	if wordCount < 2 or hasMon(lowered) or find(lowered, "^%W*h?ey%f[%A]") then
 		return out
 	end
 

@@ -38,7 +38,7 @@ local DEFAULTS = {
 	mon = true,      -- add "mon" to yells that end in "!"
 	names = false,   -- give capitalised names the accent too
 	typos = true,    -- guess the word that was meant when one is mistyped
-	flourish = false, -- now and then add a troll "Hey, mon!" or ", ya hear"
+	flourish = false, -- now and then add a troll "'Ey, mon!" or ", ya hear"
 	questie = true,  -- say Questie's party announcements in troll
 	preview = true,  -- show the troll version above the chat box while typing
 	tag = true,      -- show a Troll/Plain tag above the chat line
@@ -678,7 +678,7 @@ local function printHelp()
 	Print("/juju on, /juju off, /juju auto - switch troll speech for this character (auto = on for Trolls)")
 	Print("/juju <channel> on|off - channels: say yell emote party raid guild whisper bnet general trade lfg other")
 	Print("/juju channels - switch troll speech in General, Trade and other numbered channels on or off")
-	Print("/juju flourishes - now and then add a troll \"Hey, mon!\" or \", ya hear\" (on or off)")
+	Print("/juju flourishes - now and then add a troll \"'Ey, mon!\" or \", ya hear\" (on or off)")
 	Print("/juju creatures - how many creature names Juju knows; add on or off to switch Jujuifying them")
 	Print("/juju places - the same for place names")
 	Print("/juju voice - what kind of troll this character is: darkspear, sistah, witchdoctor, headhunter, shadowhunter or zandalari")
@@ -945,7 +945,7 @@ frame:SetScript("OnEvent", function(self, event, ...)
 		if not JujuCharDB.greeted then
 			JujuCharDB.greeted = true
 			if ns.IsActive() then
-				Print("Hey, mon! Ya be talkin' like a true troll now. Type /juju to try it out, or /juju help.")
+				Print("'Ey, mon! Ya be talkin' like a true troll now. Type /juju to try it out, or /juju help.")
 			else
 				Print("Sleepin' on this character, because it is not a troll. Type /juju on to talk like one anyway.")
 			end

@@ -49,38 +49,38 @@ local GUESS = { vocab = true, guess = true }
 
 local cases = {
 	-- { what it shows, English, troll, options }
-	{ "greeting", "Hey man, the murlocs are coming through the water!", "Hey mon, da murlocs be comin' troo da wata!" },
+	{ "greeting", "Hey man, the murlocs are coming through the water!", "'Ey mon, da murlocs be comin' troo da wata!" },
 	{ "be for is and are", "The trolls are here and the shaman is ready.", "Da trolls be here an' da spirit-walka be ready." },
-	{ "th becomes t", "I think three things are worth it.", "I tink tree tings be wort' it." },
+	{ "th becomes t", "I think three things are worth it.", "Me tink tree tings be wort' it." },
 	{ "th at the end", "Both of them went north with the truth.", "Bot' of dem went nort' wit' da trut'." },
 	{ "pointing words", "This is the place, those are the ones.", "Dis be da place, dose be da ones." },
-	{ "they and them", "They said their friends would help them.", "Dey said dey friends would help dem." },
+	{ "they and them", "They said their friends would help them.", "Dey said dey frens would help dem." },
 	{ "with and without", "Come with me, not without your spear.", "Come wit' me, not widout ya spear." },
-	{ "-ther words", "This weather is terrible, I would rather be fighting.", "Dis wedda be terrible, I would radda be fightin'." },
+	{ "-ther words", "This weather is terrible, I would rather be fighting.", "Dis wedda be terrible, me would radda be fightin'." },
 	{ "bother", "Stop bothering me, brother.", "Stop bodderin' me, brudda." },
 	{ "family", "My mother and father are together again.", "Me mudda an' fadda be togedda again." },
 	{ "-er becomes -a", "The player never gives up, he is better than ever.", "Da playa neva gives up, he be betta dan eva." },
 	{ "-ing", "We are fighting and winning, nothing can stop us.", "We be fightin' an' winnin', nuttin' can stop us." },
 	{ "some, any, every", "Something is wrong, anything could happen, everything is quiet.", "Someting be wrong, anyting could happen, everyting be quiet." },
 	{ "you and your", "You have your orders, do it yourself.", "Ya have ya ordas, do it yaself." },
-	{ "my and me", "My spear is mine, I did it myself.", "Me spear be mine, I did it meself." },
+	{ "my and me", "My spear is mine, I did it myself.", "Me spear be mine, me did it meself." },
 	{ "it's and that's", "It's here and that's that.", "It be here an' dat be dat." },
-	{ "what's and where's", "What's going on? Where's the boss?", "Wha' be goin' on? Where be da boss?" },
+	{ "what's and where's", "What's going on? Where's the boss?", "Wah gwaan? Where be da boss?" },
 	{ "you're and they're", "You're late and they're angry.", "Ya be late an' dey be vexed." },
-	{ "I'm", "I'm ready.", "I be ready." },
+	{ "I'm", "I'm ready.", "Me ready." },
 	{ "'s for has", "He's got the gold and it's been a long day.", "He got da gold an' it been a long day." },
 	{ "possessive stays", "The troll's tusks and Thrall's axe.", "Da troll's tusks an' Thrall's axe." },
 	{ "you'll", "You'll see, they'll come, we'll win.", "Ya gonna see, dey'll come, we'll win." },
-	{ "going to do something", "I am going to win.", "I be gonna win." },
-	{ "going to somewhere", "I am going to the inn, then going to Orgrimmar.", "I be goin' ta da inn, den goin' ta Orgrimmar." },
+	{ "going to do something", "I am going to win.", "Me gonna win." },
+	{ "going to somewhere", "I am going to the inn, then going to Orgrimmar.", "Me goin' ta da inn, den goin' ta Orgrimmar." },
 	{ "got to", "We got to the top, you got to see this.", "We got ta da top, ya gotta see dis." },
 	{ "plural of a listed word", "Nothing can stop us now, brothers!", "Nuttin' can stop us now, bruddas!" },
 	{ "verbs ending in s", "He thinks he is better than everyone else.", "He tinks he be betta dan everyone else." },
-	{ "thanks", "Thanks for everything, see you later.", "Tanks for everyting, lata, mon." },
-	{ "man becomes mon", "Hey man, what's up?", "Hey mon, wassup?" },
-	{ "little", "a little help, just a little", "a lil' help, jus' a lil'" },
+	{ "thanks", "Thanks for everything, see you later.", "Tanks fa everyting, lata, mon." },
+	{ "man becomes mon", "Hey man, what's up?", "'Ey mon, wah gwaan?" },
+	{ "little", "a little help, just a little", "a likkle help, jus' a likkle" },
 	{ "to becomes ta", "We want to go to the island.", "We wanna go ta da island." },
-	{ "how are you", "How are you, man?", "How ya doin', mon?" },
+	{ "how are you", "How are you, man?", "How ya keepin', mon?" },
 	{ "you guys", "You guys are the best.", "All o' ya be da best." },
 	{ "chat shorthand is left alone", "ok brb 5 min, wtb [Linen Cloth] x20 pst", "ok brb 5 min, wtb [Linen Cloth] x20 pst" },
 	{ "da Loa", "By the gods, that was amazing!", "By da Loa, dat was mighty fine!" },
@@ -91,7 +91,7 @@ local cases = {
 	{ "no witch witch doctor", "the witch doctor and the witch doctors", "da witch doctor an' da witch doctors" },
 	{ "vexed", "The chief is angry and annoyed.", "Da chief be vexed an' vexed." },
 	{ "grog", "Any beer or ale around here?", "Any grog or grog 'round here?" },
-	{ "fool", "Shut up, you stupid idiot.", "Shut ya mout', ya stupid fool." },
+	{ "fool", "Shut up, you stupid idiot.", "Hush ya mout', ya fool-fool eediot." },
 	{ "coward", "Run, you coward!", "Run, ya scaredy-raptor!" },
 	{ "foes", "Our enemies are many.", "Our foes be many." },
 	{ "king, bring and string keep their g", "bring the king a string", "bring da king a string" },
@@ -102,29 +102,29 @@ local cases = {
 	{ "Orcish is left alone", "Lok'tar ogar! Throm-Ka, Grokk. Zug zug.", "Lok'tar ogar! Throm-Ka, Grokk. Zug zug." },
 	{ "Zandali names are left alone", "Zul'jin and Vol'jin at Zul'Gurub.", "Zul'jin an' Vol'jin at Zul'Gurub." },
 	{ "words that are not English letters", "über cool the thing", "über cool da ting" },
-	{ "No, as an answer", "No, I won't do it.", "Nah, I won't do it." },
+	{ "No, as an answer", "No, I won't do it.", "Nah, me won't do it." },
 	{ "No!", "No!", "Nah!" },
 	{ "no way", "No way that is true", "No way dat be true" },
 	{ "no gold", "There is no gold here", "Dere be no gold here" },
 	{ "shouting", "KILL THEM ALL! NO MERCY!", "KILL DEM ALL! NO MERCY!" },
 	{ "shouting be", "THE TROLLS ARE HERE!", "DA TROLLS BE HERE!" },
 	{ "capital at the start", "The boss is here", "Da boss be here" },
-	{ "I AM", "I AM THE BOSS", "I BE DA BOSS" },
-	{ "I'm in the middle", "Yes, I'm here", "Ya, I be here" },
+	{ "I AM", "I AM THE BOSS", "ME DA BOSS" },
+	{ "I'm in the middle", "Yes, I'm here", "Ya, me here" },
 	{ "name in mid-sentence is kept", "Tell Thrall the hunters are here", "Tell Thrall da beast-tamas be here" },
 	{ "name before a comma is kept", "Zanjin, throw the spear!", "Zanjin, trow da spear!" },
-	{ "place name is kept", "Looking for more fighters to raid the Barrens.", "Lookin' for more fightas ta raid da Barrens." },
+	{ "place name is kept", "Looking for more fighters to raid the Barrens.", "Lookin' fa more fightas ta raid da Barrens." },
 	{ "name's stays name's", "That is Thrall's axe", "Dat be Thrall's axe" },
 	{ "listed words ignore capitals", "Tell Brother Thrall the news", "Tell Brudda Thrall da news" },
 	{ "names option mangles them", "Tell Thrall the hunters are here", "Tell Trall da beast-tamas be here", NAMES },
 	{ "known names are always kept", "Thrall is here", "Thrall be here", { vocab = true, names = true, isName = function(word) return word == "thrall" end } },
-	{ "item link", "the best sword is |cffff8000|Hitem:19019::::::::60:::::|h[Thunderfury, Blessed Blade of the Windseeker]|h|r for the fight", "da best sword be |cffff8000|Hitem:19019::::::::60:::::|h[Thunderfury, Blessed Blade of the Windseeker]|h|r for da fight" },
+	{ "item link", "the best sword is |cffff8000|Hitem:19019::::::::60:::::|h[Thunderfury, Blessed Blade of the Windseeker]|h|r for the fight", "da best sword be |cffff8000|Hitem:19019::::::::60:::::|h[Thunderfury, Blessed Blade of the Windseeker]|h|r fa da fight" },
 	{ "bare link", "see |Hplayer:Thrall|h[Thrall]|h there", "see |Hplayer:Thrall|h[Thrall]|h dere" },
 	{ "raid markers", "{skull} Kill the skull first then {cross}", "{skull} Kill da skull first den {cross}" },
 	{ "out of character", "((brb, phone)) Where were we?", "((brb, phone)) Where was we?" },
 	{ "out of character, never closed", "the door ((sorry, the dog needs out", "da door ((sorry, the dog needs out" },
-	{ "actions", "*scratches his head* What do you mean?", "*scratches his head* Wha' do ya mean?" },
-	{ "web address", "Visit https://example.com/the/thing for the rules", "Visit https://example.com/the/thing for da rules" },
+	{ "actions", "*scratches his head* What do you mean?", "*scratches his head* Wha' ya mean?" },
+	{ "web address", "Visit https://example.com/the/thing for the rules", "Visit https://example.com/the/thing fa da rules" },
 	{ "OOC: prefix", "OOC: sorry guys I have to leave", "OOC: sorry guys I have to leave" },
 	{ "addon command", "!keys", "!keys" },
 	{ "slash command", "/dance with the humans", "/dance with the humans" },
@@ -133,43 +133,43 @@ local cases = {
 	{ "only spaces", "   ", "   " },
 	{ "troll stays troll", "Ya mon, dat be da ting, me brudda tink so.", "Ya mon, dat be da ting, me brudda tink so." },
 	{ "troll stays troll (2)", "Dem bodda us widout reason, nuttin' togedda.", "Dem bodda us widout reason, nuttin' togedda." },
-	{ "accent without troll words", "I am going to use magic on that human and take his gold.", "I be gonna use magic on dat human an' take his gold.", ACCENT },
+	{ "accent without troll words", "I am going to use magic on that human and take his gold.", "Me gonna use magic on dat human an' tek his gold.", ACCENT },
 	{ "accent keeps fools", "you guys are idiots", "all o' ya be idiots", ACCENT },
-	{ "mon on a yell", "For the Horde!", "For da Horde, mon!", YELL },
+	{ "mon on a yell", "For the Horde!", "Fa da Horde, mon!", YELL },
 	{ "no mon on a question", "Has anyone seen my wolf?", "Has anyone seen me wolf?", YELL },
 	{ "no mon on a plain yell", "Get them", "Get dem", YELL },
 	{ "only one mon", "Ya mon! Get them!", "Ya mon! Get dem!", YELL },
 	{ "shouted mon", "RUN!", "RUN, MON!", YELL },
 	{ "mon before the last marks", "Run! Run!!", "Run! Run, mon!!", YELL },
 	{ "no mon after OOC", "Charge! ((brb))", "Charge! ((brb))", YELL },
-	{ "emote translates only the quote", "scratches his head and grunts, \"What do you want, man?\" before turning away.", "scratches his head and grunts, \"Wha' do ya want, mon?\" before turning away.", EMOTE },
+	{ "emote translates only the quote", "scratches his head and grunts, \"What do you want, man?\" before turning away.", "scratches his head and grunts, \"Wha' ya want, mon?\" before turning away.", EMOTE },
 	{ "emote without a quote", "waves at the trolls.", "waves at the trolls.", EMOTE },
 	{ "emote with an unclosed quote", "growls, \"Get out of here", "growls, \"Get outta here", EMOTE },
-	{ "im", "Im going to kill them", "I be gonna kill dem" },
-	{ "dont", "dont touch that", "don't touch dat" },
-	{ "doesnt and wasnt", "doesnt matter, it wasnt me", "don't matta, it wasn't me" },
-	{ "hasnt and havent", "i havent seen him and he hasnt seen me", "I ain't seen him an' he ain't seen me" },
-	{ "youre, ive", "youre a fool and ive had enough", "ya be a fool an' I've had enough" },
+	{ "im", "Im going to kill them", "Me gonna kill dem" },
+	{ "dont", "dont touch that", "no touch dat" },
+	{ "doesnt and wasnt", "doesnt matter, it wasnt me", "no matta, it wasn't me" },
+	{ "hasnt and havent", "i havent seen him and he hasnt seen me", "Me ain't seen him an' he ain't seen me" },
+	{ "youre, ive", "youre a fool and ive had enough", "ya be a fool an' me had enough" },
 	{ "thats, whats, wheres", "thats it. whats that? wheres the boss?", "dat be it. wha' be dat? where be da boss?" },
 	{ "theyre, cant", "theyre coming, we cant stay", "dey be comin', we can't stay" },
 	{ "hes, shes", "hes here and shes there", "he be here an' she be dere" },
-	{ "shouting without apostrophes", "DONT TOUCH THAT", "DON'T TOUCH DAT" },
-	{ "capital without apostrophes", "Dont touch that. Im warning you.", "Don't touch dat. I be warnin' ya." },
-	{ "semicolon instead of apostrophe", "don;t touch that, it;s mine, i;ll kill you", "don't touch dat, it be mine, I'll kill ya" },
-	{ "apostrophe in the wrong place", "is'nt that the same? i ca'nt tell", "ain't dat da same? I can't tell" },
+	{ "shouting without apostrophes", "DONT TOUCH THAT", "NO TOUCH DAT" },
+	{ "capital without apostrophes", "Dont touch that. Im warning you.", "No touch dat. Me warnin' ya." },
+	{ "semicolon instead of apostrophe", "don;t touch that, it;s mine, i;ll kill you", "no touch dat, it be mine, me gonna kill ya" },
+	{ "apostrophe in the wrong place", "is'nt that the same? i ca'nt tell", "ain't dat da same? Me can't tell" },
 	{ "real words are left alone", "its a trap, well ill go", "its a trap, well ill go" },
 	{ "teh, adn, yuo", "teh boss adn yuo", "da boss an' ya" },
-	{ "waht, thier, becuase", "waht is thier plan? becuase i said so", "wha' be dey plan? 'cause I said so" },
-	{ "alot, idk", "alot of gold, idk how much", "lotsa gold, I dunno how much" },
+	{ "waht, thier, becuase", "waht is thier plan? becuase i said so", "wha' be dey plan? 'cause me said so" },
+	{ "alot, idk", "alot of gold, idk how much", "nuff gold, me dunno how much" },
 	{ "u r", "u r a coward", "ya be a scaredy-raptor" },
-	{ "thx, cya, tommorow", "thx for the help, cya tommorow", "tanks for da help, see ya tomorrow" },
-	{ "a lone i", "i think so", "I tink so" },
+	{ "thx, cya, tommorow", "thx for the help, cya tommorow", "tanks fa da help, see ya tomorrow" },
+	{ "a lone i", "i think so", "Me tink so" },
 	{ "trol", "the trol is here", "da troll be here" },
-	{ "guess: swapped letters", "dont wory abuot it", "don't worry 'bout it", GUESS },
+	{ "guess: swapped letters", "dont wory abuot it", "no worry 'bout it, mon", GUESS },
 	{ "guess: plural with a typo", "we need more fihgters", "we need more fightas", GUESS },
 	{ "guess: troll word after a typo", "the magci is strong", "da juju be strong", GUESS },
 	{ "guess: missing letter", "the allaince is coming", "da alliance be comin'", GUESS },
-	{ "guess: off by default", "dont wory abuot it", "don't wory abuot it" },
+	{ "guess: off by default", "dont wory abuot it", "no wory abuot it" },
 	{ "guess: real words never change", "the form of the cost", "da form of da cost", GUESS },
 	{ "guess: capitalised words are names", "ask Bert about it", "ask Bert 'bout it", GUESS },
 	{ "guess: lowercase names are known", "ask bert and rita", "ask bert an' rita", GUESS },
@@ -180,7 +180,7 @@ local cases = {
 	{ "guess: abbreviations stay", "LFG ZG, need DPS", "LFG ZG, need DPS", GUESS },
 	{ "lore names keep their spelling", "grom and thrall and voljin", "grom an' thrall an' voljin" },
 	{ "roles: tank and priest", "need a tank and a priest", "need a meat shield an' a preacha" },
-	{ "roles: heals", "LF2M tank and heals for the Deadmines", "LF2M meat shield an' mendin' for da Deadmines" },
+	{ "roles: heals", "LF2M tank and heals for the Deadmines", "LF2M meat shield an' mendin' fa da Deadmines" },
 	{ "roles: mage and warlock", "our mage and warlock are AFK", "our juju-flinga an' fel-dabbla be AFK" },
 	{ "roles: plurals", "two rogues and three hunters", "two backstabbas an' tree beast-tamas" },
 	{ "roles: paladins", "the paladins and the pally", "da bubble-knights an' da bubble-knight" },
@@ -188,23 +188,23 @@ local cases = {
 	{ "roles: warriors", "warriors, charge!", "berserkas, charge!" },
 	{ "roles: melee and ranged", "melee stack, ranged spread", "stabby stack, throwy spread" },
 	{ "roles: capitalised", "LF Tank", "LF Meat shield" },
-	{ "roles: tanking", "I am tanking, you heal", "I be holdin' da line, ya mend" },
+	{ "roles: tanking", "I am tanking, you heal", "Me holdin' da line, ya mend" },
 	{ "roles: need troll words on", "need a tank and a priest", "need a tank an' a priest", ACCENT },
 	{ "roles: plural typos are not corrected", "the paladins and warlocks", "da bubble-knights an' fel-dabblas", GUESS },
 	{ "swear: exclamation", "Shit, they are coming!", "Raptor dung, dey be comin'!" },
-	{ "swear: insult", "Fuck off, you stupid bitch", "Go see Bwonsamdi, ya stupid hyena" },
+	{ "swear: insult", "Fuck off, you stupid bitch", "Go see Bwonsamdi, ya fool-fool hyena" },
 	{ "swear: what the", "What the fuck is that?", "Wha' da hex be dat?" },
-	{ "swear: no doubled hexed", "You fucking asshole", "Ya hexed fool" },
+	{ "swear: no doubled hexed", "You fucking asshole", "Ya hexed dutty fool" },
 	{ "swear: shouted", "FUCK YOU", "HEX YA" },
-	{ "swear: holy", "Holy shit, look at that", "Loa preserve us, look at dat" },
-	{ "swear: give a", "I don't give a shit", "I don't give a hex" },
+	{ "swear: holy", "Holy shit, look at that", "Tunda an' lightnin', look 'pon dat" },
+	{ "swear: give a", "I don't give a shit", "Me no give a hex" },
 	{ "swear: son of a", "Son of a bitch!", "Son of a hyena!" },
-	{ "swear: longest phrase wins", "shut the fuck up", "shut ya hexed mout'" },
+	{ "swear: longest phrase wins", "shut the fuck up", "hush ya hexed mout'" },
 	{ "swear: past tense", "damn it, we are fucked", "hex it, we be hexed" },
 	{ "swear: ass", "kiss my ass", "kiss me backside" },
 	{ "swear: the hell", "get the hell out of here", "get da hex outta here" },
-	{ "swear: oaths", "Jesus Christ, what a mess", "Spirits above, wha' a mess" },
-	{ "swear: plural", "those bastards and bitches", "dose fools an' hyenas" },
+	{ "swear: oaths", "Jesus Christ, what a mess", "Loa ha' mercy, wha' a mess" },
+	{ "swear: plural", "those bastards and bitches", "dose dutty dogs an' hyenas" },
 	{ "swear: shorthand", "wtf was that", "wha' da hex was dat" },
 	{ "swear: shouted shorthand", "WTF", "WHA' DA HEX" },
 	{ "swear: spelled round a filter", "fk this, fking humans", "hex dis, hexed humans" },
@@ -216,8 +216,28 @@ local cases = {
 	{ "swear: stars next to an action", "a *big* axe and *waves* sh*t", "a *big* axe an' *waves* raptor dung" },
 	{ "swear: never ruder than typed", "*f* waves* a** *grins*", "*f* waves* a** *grins*" },
 	{ "swear: innocent words", "class and pass and assassin, the dam broke", "class an' pass an' assassin, da dam broke" },
-	{ "swear: pissed off", "I am pissed off", "I be vexed" },
+	{ "swear: pissed off", "I am pissed off", "Me vexed" },
 	{ "swear: left alone with troll words off", "f**k this shit, wtf", "f**k dis shit, wtf", ACCENT },
+	-- creole sayings: a whole phrase becomes one saying
+	{ "saying: hello friend", "Hello friend", "'Ey mon" },
+	{ "saying: a crowd", "Hey guys!", "'Ey, all o' ya!" },
+	{ "saying: wah gwaan", "What's going on?", "Wah gwaan?" },
+	{ "saying: everyting irie", "It's okay, no problem.", "Everyting irie, no problem, mon." },
+	{ "saying: soon come", "I'll be right back", "Me soon come" },
+	{ "saying: longest wins, no doubling", "how are you doing", "how ya keepin'" },
+	{ "saying: thanks to a crowd", "Thanks guys", "Tanks, all o' ya" },
+	{ "saying: big up", "Good job everyone!", "Big up, all o' ya!" },
+	{ "saying: mind", "watch out for the boss", "mind da boss" },
+	{ "saying: not inside troll", "everything is quiet", "everyting be quiet" },
+	{ "saying: no second mon", "No problem, mon.", "No problem, mon." },
+	-- me for I, no for don't, neva for didn't
+	{ "me: capital at the start only", "Then I said no", "Den me said no" },
+	{ "me: shouting", "THEN I GO", "DEN ME GO" },
+	{ "me: I'm with nothing after", "I am", "Me be" },
+	{ "no for don't", "don't touch the voodoo", "no touch da voodoo" },
+	{ "neva for didn't", "I didn't see it", "Me neva see it" },
+	{ "swear: pure foolishness", "That's bullshit", "Dat be pure foolishness" },
+	{ "swear: cho", "Oh shit!", "Cho!" },
 	{ "swear: your own word wins", "this is shit", "dis be muck", { vocab = true, words = ns.Translator.PrepareWords({ shit = "muck" }) } },
 }
 
@@ -253,7 +273,7 @@ do
 	check("own: phrase", Translate("For the Horde!", OWN), "For da Horde, mon!")
 	check("own: phrase kept as typed", Translate("zug zug, boss", OWN), "zug zug, boss")
 	check("own: built-in phrases leave it alone", Translate("we are going to win", OWN), "we be goin' ta win")
-	check("own: beats typo fixing", Translate("dont wory", OWN), "don't frettin'")
+	check("own: beats typo fixing", Translate("dont wory", OWN), "no frettin'")
 	check("own: no words, no change", Translate("the magic", { vocab = true, words = ns.Translator.PrepareWords({}) }), "da juju")
 	check("own: bad entries ignored", next(ns.Translator.PrepareWords({ [""] = "x", gold = 5 }).single), nil)
 end
@@ -269,36 +289,36 @@ do
 		end
 		return Translate(text, opts)
 	end
-	check("flourish: opener", F("We need more magic.", 0), "Hey, mon! We need more juju.")
+	check("flourish: opener", F("We need more magic.", 0), "'Ey, mon! We need more juju.")
 	check("flourish: statement closer", F("We need more magic.", 100), "We need more juju, mon.")
-	check("flourish: closer without punctuation", F("hello friends", 100), "hello friends, mon")
+	check("flourish: closer without punctuation", F("we need friends", 100), "we need frens, mon")
 	check("flourish: question closer", F("Where is the healer?", 100), "Where be da witch doctor, mon?")
-	check("flourish: shout closer", F("For the Horde!", 100), "For da Horde, mon!")
-	check("flourish: second shout closer", F("For the Horde!", 400), "For da Horde! Ya, mon!")
-	check("flourish: second opener", F("We need more magic.", 300), "Listen up, mon. We need more juju.")
-	check("flourish: just under the chance", F("We need more magic.", 34), "Hey, mon! We need more juju.")
+	check("flourish: shout closer", F("For the Horde!", 100), "Fa da Horde, mon!")
+	check("flourish: second shout closer", F("For the Horde!", 400), "Fa da Horde! Ya, mon!")
+	check("flourish: second opener", F("We need more magic.", 300), "Hear me now. We need more juju.")
+	check("flourish: just under the chance", F("We need more magic.", 34), "'Ey, mon! We need more juju.")
 	check("flourish: just over the chance", F("We need more magic.", 35), "We need more juju.")
 	check("flourish: most rolls add nothing", F("We need more magic.", 99), "We need more juju.")
 	check("flourish: same roll, same result", F("Where is the healer?", 12345), F("Where is the healer?", 12345))
-	check("flourish: shouted", F("KILL THEM ALL!", 0), "HEY, MON! KILL DEM ALL!")
+	check("flourish: shouted", F("KILL THEM ALL!", 0), "'EY, MON! KILL DEM ALL!")
 	check("flourish: shouted closer", F("KILL THEM ALL!", 100), "KILL DEM ALL, MON!")
-	check("flourish: capital after the opener", F("the boss is here", 0), "Hey, mon! Da boss be here")
-	check("flourish: raid marker untouched", F("{skull} kill the skull", 0), "Hey, mon! {skull} kill da skull")
-	check("flourish: link untouched", F("|cffff8000|Hitem:1|h[Axe]|h|r is mine", 0), "Hey, mon! |cffff8000|Hitem:1|h[Axe]|h|r be mine")
+	check("flourish: capital after the opener", F("the boss is here", 0), "'Ey, mon! Da boss be here")
+	check("flourish: raid marker untouched", F("{skull} kill the skull", 0), "'Ey, mon! {skull} kill da skull")
+	check("flourish: link untouched", F("|cffff8000|Hitem:1|h[Axe]|h|r is mine", 0), "'Ey, mon! |cffff8000|Hitem:1|h[Axe]|h|r be mine")
 	check("flourish: not on one word", F("yes", 0), "ya")
-	check("flourish: not after a hey", F("Hey, come here", 0), "Hey, come here")
+	check("flourish: not after a hey", F("Hey, come here", 0), "'Ey, come here")
 	check("flourish: not with a mon already", F("Ya mon, get them", 100), "Ya mon, get dem")
-	check("flourish: not after OOC at the end", F("Hello there ((brb))", 100), "Hey, mon! Hello dere ((brb))")
-	check("flourish: not before OOC at the start", F("((brb)) hello there", 0), "((brb)) hello dere, mon")
-	check("flourish: not after an action at the end", F("Hello there *waves*", 100), "Hey, mon! Hello dere *waves*")
-	check("flourish: not when both ends are taken", F("*grins* hello there *waves*", 0), "*grins* hello dere *waves*")
-	check("flourish: not after an unclosed OOC", F("hello there ((back soon", 100), "Hey, mon! Hello dere ((back soon")
-	check("flourish: never in emotes", F('grunts, "What do you want?"', 0, { quotesOnly = true }), 'grunts, "Wha\' do ya want?"')
+	check("flourish: not after OOC at the end", F("Come here ((brb))", 100), "'Ey, mon! Come here ((brb))")
+	check("flourish: not before OOC at the start", F("((brb)) come here", 0), "((brb)) come here, mon")
+	check("flourish: not after an action at the end", F("Come here *waves*", 100), "'Ey, mon! Come here *waves*")
+	check("flourish: not when both ends are taken", F("*grins* come here *waves*", 0), "*grins* come here *waves*")
+	check("flourish: not after an unclosed OOC", F("come here ((back soon", 100), "'Ey, mon! Come here ((back soon")
+	check("flourish: never in emotes", F('grunts, "What do you want?"', 0, { quotesOnly = true }), 'grunts, "Wha\' ya want?"')
 	check("flourish: off without the setting", Translate("We need more magic.", { vocab = true, roll = 0 }), "We need more juju.")
 	check("flourish: off without a roll", Translate("We need more magic.", { vocab = true, flourish = true }), "We need more juju.")
-	check("flourish: with mon on a yell", F("For the Horde!", 100, { mon = true }), "For da Horde, mon!")
-	check("flourish: only one mon on a yell", F("For the Horde!", 400, { mon = true }), "For da Horde! Ya, mon!")
-	check("flourish: mon after a flourish without one", F("For the Horde!", 700, { mon = true }), "For da Horde! Stay away from da voodoo, mon!")
+	check("flourish: with mon on a yell", F("For the Horde!", 100, { mon = true }), "Fa da Horde, mon!")
+	check("flourish: only one mon on a yell", F("For the Horde!", 400, { mon = true }), "Fa da Horde! Ya, mon!")
+	check("flourish: mon after a flourish without one", F("For the Horde!", 700, { mon = true }), "Fa da Horde! Stay away from da voodoo, mon!")
 	local long = string.rep("he ", 84) .. "he."    -- 255 bytes, stays 255 in troll
 	check("flourish: left off when it would not fit", F(long, 100), Translate(long, { vocab = true }))
 end
@@ -318,25 +338,25 @@ do
 		check("voice: " .. key .. " has a name and a description", type(voices[key].name) == "string" and type(voices[key].about) == "string", true)
 	end
 	-- words of their own
-	check("voice: sistah words", V("sistah", "my sisters, dear"), "me sistahs, sugar")
-	check("voice: witch doctor words", V("witchdoctor", "heal me, I need a potion"), "patch me, I need a brew")
+	check("voice: sistah words", V("sistah", "my sisters, dear"), "me sistahs, cher")
+	check("voice: witch doctor words", V("witchdoctor", "heal me, I need a potion"), "patch me, me need a brew")
 	check("voice: headhunter words", V("headhunter", "attack the enemies"), "hunt da prey")
 	check("voice: shadow hunter words", V("shadowhunter", "good luck, say a prayer"), "good fate, say a blessin'")
 	check("voice: zandalari words", V("zandalari", "hello my friends, yes man"), "greetin's me allies, indeed young one")
-	check("voice: darkspear has no words of its own", V("darkspear", "hello my friends, yes man"), "hello me friends, ya mon")
+	check("voice: darkspear has no words of its own", V("darkspear", "hello my friends, yes man"), "'ey me frens, ya mon")
 	check("voice: words need troll words on", Translate("heal me with a potion", { voice = voices.witchdoctor }), "heal me wit' a potion")
 	check("voice: own words still win", V("witchdoctor", "a potion", nil, { words = ns.Translator.PrepareWords({ potion = "bottle" }) }), "a bottle")
 	-- flourishes of their own
-	check("voice: sistah opener", V("sistah", "We need more magic.", 0), "Listen 'ere, sugar. We need more juju.")
-	check("voice: sistah closer", V("sistah", "We need more magic.", 100), "We need more juju, sugar.")
+	check("voice: sistah opener", V("sistah", "We need more magic.", 0), "Listen 'ere, cher. We need more juju.")
+	check("voice: sistah closer", V("sistah", "We need more magic.", 100), "We need more juju, cher.")
 	check("voice: sistah question", V("sistah", "Who did this?", 400), "Who did dis, mon?")
 	check("voice: sistah shout", V("sistah", "Charge them!", 100), "Charge dem! Outta me way!")
 	check("voice: witch doctor opener", V("witchdoctor", "We need more magic.", 0), "Da spirits be sayin'... We need more juju.")
-	check("voice: headhunter closer", V("headhunter", "We need more magic.", 100), "We need more juju, an' I be takin' dey head.")
+	check("voice: headhunter closer", V("headhunter", "We need more magic.", 100), "We need more juju, an' me takin' dey head.")
 	check("voice: shadow hunter question", V("shadowhunter", "Where is the healer?", 100), "Where be da witch doctor, or do da shadows lie?")
 	check("voice: zandalari question", V("zandalari", "Where is the healer?", 100), "Where be da witch doctor, lesser troll?")
 	check("voice: zandalari shout", V("zandalari", "Charge them!", 400), "Charge dem! Da empire rise again!")
-	check("voice: darkspear uses the usual flourishes", V("darkspear", "We need more magic.", 0), "Hey, mon! We need more juju.")
+	check("voice: darkspear uses the usual flourishes", V("darkspear", "We need more magic.", 0), "'Ey, mon! We need more juju.")
 	check("voice: some voices flourish more often", V("headhunter", "We need more magic.", 40), "Time ta hunt! We need more juju.")
 	check("voice: than the usual", V("darkspear", "We need more magic.", 40), "We need more juju.")
 	check("voice: flourishes still need the setting", V("headhunter", "We need more magic."), "We need more juju.")
@@ -400,13 +420,13 @@ do
 	check("troll: on by default", game.ns.IsActive(), true)
 	check("troll: greeted once", #game.printed, 1)
 
-	check("say", box:say("Hello man"), "Hello mon")
+	check("say", box:say("Hello man"), "'Ey mon")
 	local text, message = box:say("/y For the Horde!")
-	check("yell text", text, "For da Horde, mon!")
+	check("yell text", text, "Fa da Horde, mon!")
 	check("yell type", message.chatType, "YELL")
-	check("emote", box:say('/e grunts, "What do you want?"'), 'grunts, "Wha\' do ya want?"')
+	check("emote", box:say('/e grunts, "What do you want?"'), 'grunts, "Wha\' ya want?"')
 	check("party", box:say("/p kill the healer"), "kill da witch doctor")
-	check("guild", box:say("/g hello man"), "hello mon")
+	check("guild", box:say("/g hello man"), "'ey mon")
 
 	text, message = box:say("/w Bob give me the gold")
 	check("whisper text", text, "gimme da gold")
@@ -432,7 +452,7 @@ do
 	check("off: sent as typed", box:say("Hello man"), "Hello man")
 	check("off: saved for this character", game.env.JujuCharDB.mode, "off")
 	box:say("/juju on")
-	check("on again", box:say("Hello man"), "Hello mon")
+	check("on again", box:say("Hello man"), "'Ey mon")
 
 	box:say("/juju channel on")
 	check("channel switched on", box:say("/1 selling the axe"), "sellin' da axe")
@@ -461,7 +481,7 @@ do
 	check("human: off by default", game.ns.IsActive(), false)
 	check("human: sent as typed", box:say("Hello man"), "Hello man")
 	box:say("/juju on")
-	check("human: forced on", box:say("Hello man"), "Hello mon")
+	check("human: forced on", box:say("Hello man"), "'Ey mon")
 	box:say("/juju auto")
 	check("human: back to auto", box:say("Hello man"), "Hello man")
 end
@@ -505,11 +525,11 @@ do
 	settings.JUJU_VOCAB.set(true)
 
 	settings.JUJU_MON.set(false)
-	check("mon off", box:say("/y For the Horde!"), "For da Horde!")
+	check("mon off", box:say("/y For the Horde!"), "Fa da Horde!")
 
-	check("typos fixed by default", box:say("dont wory"), "don't worry")
+	check("typos fixed by default", box:say("dont wory"), "no worry ya head")
 	settings.JUJU_TYPOS.set(false)
-	check("typos setting off", box:say("dont wory"), "don't wory")
+	check("typos setting off", box:say("dont wory"), "no wory")
 	check("typos setting is saved", game.env.JujuDB.typos, false)
 	settings.JUJU_TYPOS.set(true)
 
@@ -551,7 +571,7 @@ do
 	check("preview starts hidden", preview:IsShown(), false)
 	box:type("Hello man")
 	check("preview shows while typing", preview:IsShown(), true)
-	check("preview shows the troll", preview.fontString:GetText():match("Hello mon") ~= nil, true)
+	check("preview shows the troll", preview.fontString:GetText():match("'Ey mon") ~= nil, true)
 	box:type("! the plain truth")
 	check("preview labels plain lines", preview.fontString:GetText():match("Plain:|r the plain truth") ~= nil, true)
 	box:type("zug zug")
@@ -600,9 +620,9 @@ do
 	check("box: empty shows the hint", shown():match("Type someting") ~= nil, true)
 
 	input:userType("Hello man")
-	check("box: follows typing", shown(), "Hello mon")
+	check("box: follows typing", shown(), "'Ey mon")
 	input:userType("Hello man, the trolls are attacking!")
-	check("box: follows typing (2)", shown(), "Hello mon, da trolls be attackin'!")
+	check("box: follows typing (2)", shown(), "'Ey mon, da trolls be attackin'!")
 	check("box: typing says nothing", #game.sent, before)
 	input:userType("   ")
 	check("box: blank shows the hint again", shown():match("Type someting") ~= nil, true)
@@ -617,7 +637,7 @@ do
 	-- it works even while troll speech is switched off
 	game.ns.SetMode("off", true)
 	input:userType("Hello man")
-	check("box: works while speech is off", shown(), "Hello mon")
+	check("box: works while speech is off", shown(), "'Ey mon")
 	game.ns.SetMode("on", true)
 
 	-- Put in chat: the English goes into the chat line, and Enter sends troll
@@ -635,7 +655,7 @@ do
 	check("box: Put in chat lets go of the keyboard", input:HasFocus(), false)
 	check("box: Put in chat leaves the box open", window:IsShown(), true)
 	check("box: Put in chat keeps the words", input:GetText(), "Hello man, the trolls are attacking!")
-	check("box: Enter in the chat line sends the troll", chat:say(game.openedChat), "Hello mon, da trolls be attackin'!")
+	check("box: Enter in the chat line sends the troll", chat:say(game.openedChat), "'Ey mon, da trolls be attackin'!")
 	before = before + 1 -- that one was sent on purpose
 	game.openedChat = nil
 	input:userType("Hello man")
@@ -652,7 +672,7 @@ do
 	check("box: /juju test fills in the words", input:GetText(), "We need more magic")
 	check("box: /juju test shows the troll", shown(), "We need more juju")
 	chat:say("/juju test Hello man")
-	check("box: /juju test while open replaces the words", shown(), "Hello mon")
+	check("box: /juju test while open replaces the words", shown(), "'Ey mon")
 
 	input:userType("something")
 	input:run("OnEscapePressed")
@@ -796,10 +816,10 @@ do
 	check("numbered: Trade off by default", chat:say("/2 selling the axe"), "selling the axe")
 
 	chat:say("/juju general on")
-	check("numbered: General on", chat:say("/1 hello man"), "hello mon")
+	check("numbered: General on", chat:say("/1 hello man"), "'ey mon")
 	check("numbered: Trade still off", chat:say("/2 selling the axe"), "selling the axe")
 	chat:say("/juju other on")
-	check("numbered: custom RP channel", chat:say("/5 hello man"), "hello mon")
+	check("numbered: custom RP channel", chat:say("/5 hello man"), "'ey mon")
 	check("numbered: local defense counts as other", chat:say("/3 the humans are here"), "da humans be here")
 	check("numbered: LookingForGroup still off", chat:say("/4 need a healer"), "need a healer")
 
@@ -824,7 +844,7 @@ do
 	check("numbered: old /juju channel off still works", game.ns.NumberedChannelsOn(), false)
 
 	-- other kinds of chat are not affected
-	check("numbered: say unaffected", chat:say("hello man"), "hello mon")
+	check("numbered: say unaffected", chat:say("hello man"), "'ey mon")
 
 	-- a warning when troll speech is off on the character
 	game.ns.SetMode("off", true)
@@ -866,19 +886,19 @@ do
 	-- the next message has a new roll (0: an opener)
 	chat:SetText("We need more magic.")
 	chat:SendText()
-	check("flourish: next message rolls again", game.sent[#game.sent].text, "Hey, mon! We need more juju.")
+	check("flourish: next message rolls again", game.sent[#game.sent].text, "'Ey, mon! We need more juju.")
 
 	rolls = { 0 }
-	check("flourish: not in emotes", chat:say('/e grunts, "What do you want?"'), 'grunts, "Wha\' do ya want?"')
+	check("flourish: not in emotes", chat:say('/e grunts, "What do you want?"'), 'grunts, "Wha\' ya want?"')
 
 	-- the Juju box shows a flourish, and Put in chat sends that same one
 	rolls = { 99, 300 } -- the chat line takes one roll for /juju, then the box opens
 	chat:say("/juju")
 	local window = game.env.JujuBoxFrame
 	window.Input:userType("We need more magic.")
-	check("flourish: box shows it", unlinked(window.Output:GetText()), "Listen up, mon. We need more juju.")
+	check("flourish: box shows it", unlinked(window.Output:GetText()), "Hear me now. We need more juju.")
 	window.PutInChatButton:click()
-	check("flourish: chat line sends what the box showed", chat:say(game.openedChat), "Listen up, mon. We need more juju.")
+	check("flourish: chat line sends what the box showed", chat:say(game.openedChat), "Hear me now. We need more juju.")
 	chat:say("/juju")
 
 	-- the settings checkbox
@@ -887,7 +907,7 @@ do
 	check("flourish: checkbox off", chat:say("We need more magic."), "We need more juju.")
 	game.settings.JUJU_FLOURISH.set(true)
 	rolls = { 0 }
-	check("flourish: checkbox on", chat:say("We need more magic."), "Hey, mon! We need more juju.")
+	check("flourish: checkbox on", chat:say("We need more magic."), "'Ey, mon! We need more juju.")
 	chat:say("/juju flourishes")
 	check("flourish: /juju flourishes toggles", game.env.JujuDB.flourish, false)
 end
@@ -910,7 +930,7 @@ do
 
 	chat:type("Hello man")
 	check("tag: still there while typing", tag:IsShown(), true)
-	check("tag: preview beside it has no Troll: prefix", preview.fontString:GetText(), "Hello mon")
+	check("tag: preview beside it has no Troll: prefix", preview.fontString:GetText(), "'Ey mon")
 
 	-- clicking switches the channel being typed in, and only that one
 	tag:click()
@@ -923,7 +943,7 @@ do
 	tag:click()
 	check("tag: click again switches say on", channels.say, true)
 	check("tag: Troll again", says(), "Troll")
-	check("tag: preview back", preview.fontString:GetText(), "Hello mon")
+	check("tag: preview back", preview.fontString:GetText(), "'Ey mon")
 
 	-- it follows the channel in the chat line
 	chat.chatType = "PARTY"
@@ -959,13 +979,13 @@ do
 	-- closing the chat line hides it
 	game.env.EventRegistry:TriggerEvent("ChatFrame.OnEditBoxFocusLost", chat)
 	check("tag: hidden when the chat line closes", tag:IsShown(), false)
-	check("tag: say is back on", chat:say("Hello man"), "Hello mon")
+	check("tag: say is back on", chat:say("Hello man"), "'Ey mon")
 
 	-- the setting: without the tag the preview has its Troll: prefix back
 	game.settings.JUJU_TAG.set(false)
 	chat:type("Hello man")
 	check("tag: can be switched off", tag:IsShown(), false)
-	check("tag: preview gets its prefix back", preview.fontString:GetText(), "|cff3fbfafTroll:|r Hello mon")
+	check("tag: preview gets its prefix back", preview.fontString:GetText(), "|cff3fbfafTroll:|r 'Ey mon")
 	game.settings.JUJU_TAG.set(true)
 	check("tag: and on again", tag:IsShown(), true)
 
@@ -983,11 +1003,11 @@ do
 	game.ns.Random = function() return table.remove(rolls, 1) or 99 end
 
 	chat:say("/juju")
-	window.Input:userType("Hello man, the trolls are going to kill teh healer")
+	window.Input:userType("Look man, the trolls are going to kill teh healer")
 	local shown = window.Output:GetText()
-	check("click: reads the same on screen", unlinked(shown), "Hello mon, da trolls be gonna kill da witch doctor")
+	check("click: reads the same on screen", unlinked(shown), "Look mon, da trolls be gonna kill da witch doctor")
 	check("click: every word is a link", shown,
-		"|Haddon:Juju:1|hHello|h |Haddon:Juju:2|hmon|h, |Haddon:Juju:3|hda|h |Haddon:Juju:4|htrolls|h "
+		"|Haddon:Juju:1|hLook|h |Haddon:Juju:2|hmon|h, |Haddon:Juju:3|hda|h |Haddon:Juju:4|htrolls|h "
 		.. "|Haddon:Juju:5|hbe|h |Haddon:Juju:6|hgonna|h |Haddon:Juju:7|hkill|h |Haddon:Juju:8|hda|h |Haddon:Juju:9|hwitch doctor|h")
 
 	local area = window.OutputFrame
@@ -998,7 +1018,7 @@ do
 	window.Becomes:userType("bruddah")
 	window.Becomes:run("OnEnterPressed")
 	check("click: saved", game.env.JujuDB.words.man, "bruddah")
-	check("click: box shows the new word", unlinked(window.Output:GetText()):match("^Hello bruddah,") ~= nil, true)
+	check("click: box shows the new word", unlinked(window.Output:GetText()):match("^Look bruddah,") ~= nil, true)
 
 	-- a phrase is loaded whole, and a typo as it was typed
 	area:run("OnHyperlinkClick", "addon:Juju:6", "gonna", "LeftButton")
@@ -1029,15 +1049,15 @@ do
 	chat:say("/juju")
 	rolls = {}
 	game.ns.boxRoll = 0
-	window.Input:userType("hello there")
+	window.Input:userType("come over there")
 	check("click: flourish in front is not a link", window.Output:GetText(),
-		"Hey, mon! |Haddon:Juju:1|hHello|h |Haddon:Juju:2|hdere|h")
-	area:run("OnHyperlinkClick", "addon:Juju:1", "'Ello", "LeftButton")
-	check("click: first word after a flourish", window.English:GetText(), "hello")
+		"'Ey, mon! |Haddon:Juju:1|hCome|h |Haddon:Juju:2|hova|h |Haddon:Juju:3|hdere|h")
+	area:run("OnHyperlinkClick", "addon:Juju:1", "Come", "LeftButton")
+	check("click: first word after a flourish", window.English:GetText(), "come")
 	game.ns.boxRoll = 100
-	window.Input:userType("hello there")
+	window.Input:userType("come over there")
 	check("click: flourish at the end is not a link", window.Output:GetText(),
-		"|Haddon:Juju:1|hhello|h |Haddon:Juju:2|hdere|h, mon")
+		"|Haddon:Juju:1|hcome|h |Haddon:Juju:2|hova|h |Haddon:Juju:3|hdere|h, mon")
 	game.env.JujuDB.flourish = false
 
 	-- hovering, and links that are not ours
@@ -1071,9 +1091,9 @@ do
 		end
 		return Translate(text, opts)
 	end
-	check("mobs: one-word name", M("Let's go kill Hogger"), "Let's go kill Hogga")
+	check("mobs: one-word name", M("Let's go kill Hogger"), "Mek we go kill Hogga")
 	check("mobs: two words, plural", M("the Harvest Watchers are tough"), "da Harvest Watchas be tough")
-	check("mobs: troll word inside a name", M("watch out for the Cursed Raptor"), "watch out for da Hexed Raptor")
+	check("mobs: troll word inside a name", M("watch out for the Cursed Raptor"), "mind da Hexed Raptor")
 	check("mobs: possessive", M("Hogger's head"), "Hogga's head")
 	check("mobs: kept exactly when nothing changes", M("Mor'Ladim is here"), "Mor'Ladim be here")
 	check("mobs: a name's own s is not a plural", M("Defias Bandit ahead"), "Defias Bandit ahead")
@@ -1084,7 +1104,7 @@ do
 	check("mobs: part of a name is not a name", M("ask Harvest about it"), "ask Harvest 'bout it")
 	check("mobs: other names still kept", M("ask Rokhan about Hogger"), "ask Rokhan 'bout Hogga")
 	check("mobs: lore names kept", M("Thrall and Hogger"), "Thrall an' Hogga")
-	check("mobs: off without the list", Translate("Let's go kill Hogger", TROLL), "Let's go kill Hogger")
+	check("mobs: off without the list", Translate("Let's go kill Hogger", TROLL), "Mek we go kill Hogger")
 	check("mobs: a player nearby with that name wins", M("kill Hogger", { isName = function(word) return word == "hogger" end }), "kill Hogger")
 	check("mobs: your own word wins", M("kill Hogger", { words = ns.Translator.PrepareWords({ hogger = "big dog" }) }), "kill Big dog")
 	check("mobs: Questie announcements", M("Harvest Watcher slain: 5/5, Gold Dust", { keepCapitals = true }), "Harvest Watcha slain: 5/5, Gold Dust")
@@ -1328,7 +1348,7 @@ do
 	local removed = nextLogin(nil, false)
 	check("questie db removed: kept names still used", removed:editBox():say("/p kill Hogger"), "kill Hogga")
 	check("questie db: Questie announcement", game.ns.TranslateAnnouncement("{rt1} Questie: Harvest Watcher slain: 5/5 for [q]!", "PARTY"),
-		"{rt1} Questie: Dat be 5/5 Harvest Watcha slain for [q]!")
+		"{rt1} Questie: Dat be 5/5 Harvest Watcha slain fa [q]!")
 end
 
 -- A Questie whose database changed shape: no error, names from the world only.
@@ -1364,7 +1384,7 @@ do
 	game.env.RoleplayAccents = { Krump = other }
 	game:load(root)
 	local chat = game:editBox()
-	check("two accents: Juju talks on its own race", chat:say("Hello man"), "Hello mon")
+	check("two accents: Juju talks on its own race", chat:say("Hello man"), "'Ey mon")
 	check("two accents: signs in", type(game.env.RoleplayAccents.Juju), "table")
 	check("two accents: keeps the other's entry", game.env.RoleplayAccents.Krump, other)
 	check("two accents: says it is on", game.env.RoleplayAccents.Juju.IsOn(), true)
@@ -1384,7 +1404,7 @@ do
 	local chat = game:editBox()
 	chat:say("/juju on")
 	check("two accents: on does nothing to an accent that is off", other.switchedOff, 0)
-	check("two accents: on works", chat:say("Hello man"), "Hello mon")
+	check("two accents: on works", chat:say("Hello man"), "'Ey mon")
 	other.on = true
 	check("two accents: waits while the native one talks", chat:say("Hello man"), "Hello man")
 	check("two accents: no tag while waiting", game.ns.IsActive(), false)
@@ -1399,7 +1419,7 @@ do
 	chat:say("/juju on")
 	check("two accents: on switches the other off", other.on, false)
 	check("two accents: and says so", game.printed[#game.printed - 1]:find("Krump switched off on this character, so only Juju talks.", 1, true) ~= nil, true)
-	check("two accents: then talks", chat:say("Hello man"), "Hello mon")
+	check("two accents: then talks", chat:say("Hello man"), "'Ey mon")
 end
 
 do
@@ -1411,7 +1431,7 @@ do
 	game:load(root)
 	local chat = game:editBox()
 	game.env.JujuCharDB.mode = "on"
-	local expected = "Krump" < "Juju" and "Hello man" or "Hello mon"
+	local expected = "Krump" < "Juju" and "Hello man" or "'Ey mon"
 	check("two accents: a tie goes to the first in the alphabet", chat:say("Hello man"), expected)
 	-- A broken entry from some other addon is ignored.
 	game.env.RoleplayAccents.Broken = { IsOn = function() error("oops") end, IsNative = function() return true end }
@@ -1469,13 +1489,13 @@ do
 	local function last() return game.sent[#game.sent].text end
 
 	questie:ObjectiveChanged(7, "Kobold Vermin slain: 10/10")
-	check("questie: objective with a count", last(), "{rt1} Questie: Dat be 10/10 Kobold Vermin slain for " .. QUEST .. "!")
+	check("questie: objective with a count", last(), "{rt1} Questie: Dat be 10/10 Kobold Vermin slain fa " .. QUEST .. "!")
 	check("questie: sent to the party", game.sent[#game.sent].chatType, "PARTY")
 	questie:ObjectiveChanged(7, "Gold Dust: 5/5")
-	check("questie: item names are not renamed", last(), "{rt1} Questie: Dat be 5/5 Gold Dust for " .. QUEST .. "!")
+	check("questie: item names are not renamed", last(), "{rt1} Questie: Dat be 5/5 Gold Dust fa " .. QUEST .. "!")
 	questie:ObjectiveChanged(7, "Scout the gazebo on Mystral Lake that overlooks the nearby Alliance outpost")
 	check("questie: objective without a count", last(),
-		"{rt1} Questie: Scout da gazebo on Mystral Lake dat overlooks da nearby Alliance outpost for " .. QUEST .. "!")
+		"{rt1} Questie: Scout da gazebo on Mystral Lake dat overlooks da nearby Alliance outpost fa " .. QUEST .. "!")
 
 	questie:AcceptedQuest(7)
 	check("questie: accepted", last(), "{rt1} Questie: New job, mon: " .. QUEST)
@@ -1489,7 +1509,7 @@ do
 	questie:CompletedQuest(7)
 	check("questie: completed", game.sent[before + 1].text, "{rt1} Questie: Dis job be done: " .. QUEST)
 	check("questie: nested announcement translated once", game.sent[before + 2].text,
-		"{rt1} Questie: Dat be 10/10 Kobold Vermin slain for " .. QUEST .. "!")
+		"{rt1} Questie: Dat be 10/10 Kobold Vermin slain fa " .. QUEST .. "!")
 	check("questie: the real send function is put back", game.env.SendChatMessage == game.realSend, true)
 
 	-- raid chat follows the raid switch
@@ -1520,15 +1540,15 @@ do
 	-- your own words and flourishes apply
 	game.ns.SetWord("slain", "stomped flat")
 	questie:ObjectiveChanged(7, "Kobold Vermin slain: 10/10")
-	check("questie: own words", last(), "{rt1} Questie: Dat be 10/10 Kobold Vermin stomped flat for " .. QUEST .. "!")
+	check("questie: own words", last(), "{rt1} Questie: Dat be 10/10 Kobold Vermin stomped flat fa " .. QUEST .. "!")
 	game.ns.RemoveWord("slain")
 	game.env.JujuDB.flourish = true
 	game.ns.Random = function() return 0 end
 	questie:ObjectiveChanged(7, "Kobold Vermin slain: 10/10")
-	check("questie: flourish opener", last(), "{rt1} Questie: Hey, mon! Dat be 10/10 Kobold Vermin slain for " .. QUEST .. "!")
+	check("questie: flourish opener", last(), "{rt1} Questie: 'Ey, mon! Dat be 10/10 Kobold Vermin slain fa " .. QUEST .. "!")
 	game.ns.Random = function() return 100 end
 	questie:ObjectiveChanged(7, "Kobold Vermin slain: 10/10")
-	check("questie: flourish closer", last(), "{rt1} Questie: Dat be 10/10 Kobold Vermin slain for " .. QUEST .. ", mon!")
+	check("questie: flourish closer", last(), "{rt1} Questie: Dat be 10/10 Kobold Vermin slain fa " .. QUEST .. ", mon!")
 	game.env.JujuDB.flourish = false
 
 	-- Juju's own chat is unaffected
@@ -1581,7 +1601,7 @@ do
 	chat:say("/juju voice witchdoctor")
 	check("voices: /juju voice witchdoctor", game.env.JujuCharDB.voice, "witchdoctor")
 	check("voices: says what it is", game.printed[#game.printed]:match("talks like a Witch Doctor") ~= nil, true)
-	check("voices: chat uses it", chat:say("/p I need a potion"), "I need a brew")
+	check("voices: chat uses it", chat:say("/p I need a potion"), "Me need a brew")
 	chat:say("/juju voice wizard")
 	check("voices: unknown voice refused", game.env.JujuCharDB.voice, "witchdoctor")
 	check("voices: and explained", game.printed[#game.printed]:match("^.-No such voice") ~= nil, true)
@@ -1592,7 +1612,7 @@ do
 
 	-- the preview above the chat line shows the voice
 	chat:type("I need a potion")
-	check("voices: preview", game.env.JujuPreviewFrame.fontString:GetText(), "I need a brew")
+	check("voices: preview", game.env.JujuPreviewFrame.fontString:GetText(), "Me need a brew")
 
 	-- the settings dropdown
 	local setting = game.settings.JUJU_VOICE
@@ -1612,12 +1632,12 @@ do
 	check("voices: box text in the voice", shown(), "me allies need a brew")
 	voiceButton:click()
 	check("voices: click wraps round to the first", voiceButton:GetText(), "Voice: Darkspear")
-	check("voices: box text follows", shown(), "me friends need a brew")
+	check("voices: box text follows", shown(), "me frens need a brew")
 	voiceButton:click()
 	check("voices: then Sistah", voiceButton:GetText(), "Voice: Sistah")
 	voiceButton:click()
 	check("voices: then Witch Doctor", voiceButton:GetText(), "Voice: Witch Doctor")
-	check("voices: box text follows again", shown(), "me friends need a brew")
+	check("voices: box text follows again", shown(), "me frens need a brew")
 	voiceButton:click()
 	voiceButton:click()
 	check("voices: click twice more", voiceButton:GetText(), "Voice: Shadow Hunter")

@@ -7,6 +7,12 @@
 -- Words that are not listed still get the troll accent from the sound rules
 -- in Translator.lua (think -> tink, both -> bot', fighting -> fightin',
 -- never -> neva, brother -> brudda).
+--
+-- The troll here is WoW's own, with words and sayings from the Caribbean and
+-- Louisiana creoles mixed in: Jamaican patois most of all (wah gwaan, irie,
+-- likkle, soon come), Haitian (tonnè, the thunder oath) and Louisiana creole
+-- and Cajun (cher, gris-gris, pass a good time, couillon). It is kept easy to
+-- read for players who do not speak any of them.
 
 local _, ns = ...
 
@@ -14,6 +20,11 @@ local L = {}
 ns.Lexicon = L
 
 -- The accent: how a troll says ordinary words. Always applied.
+--
+-- Most of it is Jamaican patois kept easy to read: "me" for I ("me tink
+-- so"), "no" for don't ("me no know"), "neva" for didn't ("me neva see it"),
+-- "likkle" for little and "fren" for friend. Haitian and Louisiana creole
+-- come in through the phrases further down, the voices and the swearing.
 L.accent = {
 	-- pointing words (the "th" here turns into "d", not "t")
 	["the"] = "da", ["this"] = "dis", ["that"] = "dat", ["these"] = "dese",
@@ -28,40 +39,55 @@ L.accent = {
 	["other"] = "udda", ["another"] = "anudda", ["otherwise"] = "uddawise",
 	["brother"] = "brudda", ["mother"] = "mudda",
 
-	-- you / me
+	-- me and you. "I" is "me", with a capital only where a sentence starts.
+	["i"] = "me", ["i'm"] = "me", ["i've"] = "me", ["i'll"] = "me gonna", ["i'd"] = "me would",
 	["you"] = "ya", ["your"] = "ya", ["yours"] = "yours",
-	["yourself"] = "yaself", ["yourselves"] = "yaselves",
+	["yourself"] = "yaself", ["yourselves"] = "yaselves", ["you'll"] = "ya gonna",
 	["my"] = "me", ["myself"] = "meself",
-	["i'm"] = "I be", ["i'll"] = "I'll", ["i've"] = "I've", ["i'd"] = "I'd",
-	["you'll"] = "ya gonna",
 
 	-- being and doing: trolls use "be" for everything
 	["is"] = "be", ["are"] = "be", ["am"] = "be",
 	["was"] = "was", ["were"] = "was",
 	["isn't"] = "ain't", ["aren't"] = "ain't", ["wasn't"] = "wasn't", ["weren't"] = "wasn't",
 	["haven't"] = "ain't", ["hasn't"] = "ain't",
-	["does"] = "do", ["doesn't"] = "don't", ["cannot"] = "can't",
+	["does"] = "do", ["cannot"] = "can't",
+	-- "no" for don't and "neva" for didn't: me no know, me neva see it
+	["don't"] = "no", ["doesn't"] = "no", ["didn't"] = "neva",
+	["let's"] = "mek we", ["take"] = "tek", ["make"] = "mek", ["relax"] = "tek it easy",
 
 	-- question words
 	["what"] = "wha'",
 
 	-- little joining words
-	["and"] = "an'", ["to"] = "ta", ["just"] = "jus'",
+	["and"] = "an'", ["to"] = "ta", ["for"] = "fa", ["just"] = "jus'",
 	["about"] = "'bout", ["around"] = "'round", ["because"] = "'cause", ["cuz"] = "'cause",
-	["until"] = "'til", ["little"] = "lil'", ["probably"] = "prob'ly", ["suppose"] = "s'pose",
+	["until"] = "'til", ["probably"] = "prob'ly", ["suppose"] = "s'pose",
 	["perhaps"] = "maybe",
 
-	-- some / every / no
+	-- how much, how fast
+	["little"] = "likkle", ["very"] = "real", ["seriously"] = "fi real",
+	["quickly"] = "quick-quick", ["slowly"] = "slow-slow",
+
+	-- some / any / every / no
 	["something"] = "someting", ["anything"] = "anyting", ["everything"] = "everyting",
 	["nothing"] = "nuttin'",
 
 	-- hello and goodbye
-	["greetings"] = "greetin's", ["bye"] = "lata", ["goodbye"] = "walk wit' da Loa",
-	["farewell"] = "walk wit' da Loa",
+	["hello"] = "'ey", ["hi"] = "'ey", ["hey"] = "'ey", ["hiya"] = "'ey", ["heya"] = "'ey", ["howdy"] = "'ey",
+	["greetings"] = "greetin's", ["bye"] = "walk good", ["goodbye"] = "walk good",
+	["farewell"] = "walk wit' da Loa", ["alright"] = "aright",
 	-- "tanks" is how a troll says thanks, so it is not a plural of the tank
 	-- role (see L.roles): saying it twice must not make "meat shields".
 	["yes"] = "ya", ["thanks"] = "tanks", ["thx"] = "tanks", ["tanks"] = "tanks",
+
+	-- people
 	["man"] = "mon", ["dude"] = "mon", ["bro"] = "mon", ["buddy"] = "mon", ["pal"] = "mon",
+	["friend"] = "fren", ["girl"] = "gyal",
+
+	-- words with a creole sound of their own
+	["understand"] = "overstand", ["understood"] = "overstood",
+	["dirty"] = "dutty", ["filthy"] = "dutty", ["scared"] = "'fraid", ["afraid"] = "'fraid",
+	["crazy"] = "mad",
 
 	-- spellings the sound rules would not find
 	["through"] = "troo", ["thru"] = "troo", ["throughout"] = "all troo",
@@ -77,12 +103,14 @@ L.vocab = {
 	["magic"] = "juju", ["magical"] = "juju", ["sorcery"] = "juju", ["witchcraft"] = "voodoo",
 	["luck"] = "mojo", ["unlucky"] = "hexed",
 	["curse"] = "hex", ["cursed"] = "hexed",
+	-- a gris-gris is a voodoo charm, from New Orleans
+	["charm"] = "gris-gris", ["amulet"] = "gris-gris", ["talisman"] = "gris-gris", ["trinket"] = "gris-gris",
 
 	-- who you run with
 	["guild"] = "tribe", ["clan"] = "tribe",
 	["healer"] = "witch doctor", ["doctor"] = "witch doctor", ["medic"] = "witch doctor",
 	["surgeon"] = "witch doctor",
-	["children"] = "lil' ones", ["kids"] = "lil' ones",
+	["children"] = "likkle ones", ["kids"] = "likkle ones",
 	["enemy"] = "foe", ["enemies"] = "foes",
 
 	-- moods
@@ -93,12 +121,13 @@ L.vocab = {
 	["beer"] = "grog", ["ale"] = "grog", ["booze"] = "grog", ["alcohol"] = "grog",
 
 	-- insults
-	["idiot"] = "fool", ["moron"] = "fool", ["imbecile"] = "fool",
+	["idiot"] = "eediot", ["moron"] = "eediot", ["imbecile"] = "eediot",
+	["stupid"] = "fool-fool",
 	["coward"] = "scaredy-raptor", ["cowards"] = "scaredy-raptors",
-	["small"] = "lil'", ["tiny"] = "lil'",
+	["small"] = "likkle", ["tiny"] = "likkle",
 
-	-- the good stuff
-	["awesome"] = "mighty fine", ["amazing"] = "mighty fine", ["excellent"] = "mighty fine",
+	-- the good stuff: irie is Jamaican for all good
+	["awesome"] = "irie", ["amazing"] = "mighty fine", ["excellent"] = "mighty fine",
 	["wonderful"] = "mighty fine", ["fantastic"] = "mighty fine",
 }
 
@@ -139,10 +168,11 @@ L.swears = {
 	["motherfucker"] = "hexed fool", ["motherfuckers"] = "hexed fools", ["motherfucking"] = "hexed",
 
 	["shit"] = "raptor dung", ["shits"] = "raptor dung", ["shite"] = "raptor dung",
-	["bullshit"] = "raptor dung", ["horseshit"] = "raptor dung", ["bollocks"] = "raptor dung",
-	["shitty"] = "rotten", ["shitting"] = "hexed", ["shitload"] = "whole heap", ["shitshow"] = "big mess",
+	-- "pure foolishness" is how the Caribbean says nonsense
+	["bullshit"] = "pure foolishness", ["horseshit"] = "pure foolishness", ["bollocks"] = "pure foolishness",
+	["shitty"] = "dutty", ["shitting"] = "hexed", ["shitload"] = "whole heap", ["shitshow"] = "big mess",
 	["shithead"] = "dung-head", ["shitheads"] = "dung-heads", ["dipshit"] = "dung-head",
-	["crap"] = "dung", ["bullcrap"] = "dung", ["crappy"] = "rotten",
+	["crap"] = "dung", ["bullcrap"] = "pure foolishness", ["crappy"] = "dutty",
 	["piss"] = "swamp water", ["pissed"] = "vexed",
 
 	["damn"] = "hex", ["damned"] = "hexed", ["dammit"] = "hex it", ["damnit"] = "hex it",
@@ -152,38 +182,256 @@ L.swears = {
 	["fricking"] = "hexed", ["frickin"] = "hexed", ["effing"] = "hexed",
 
 	["bitch"] = "hyena", ["bitches"] = "hyenas", ["bitching"] = "whinin'",
-	["bastard"] = "fool", ["bastards"] = "fools",
+	["bastard"] = "dutty dog", ["bastards"] = "dutty dogs",
 	["cunt"] = "fool", ["cunts"] = "fools", ["twat"] = "fool", ["twats"] = "fools",
 	["dick"] = "fool", ["dicks"] = "fools", ["prick"] = "fool", ["pricks"] = "fools",
 	["wanker"] = "fool", ["wankers"] = "fools", ["tosser"] = "fool", ["tossers"] = "fools",
 	["douche"] = "fool", ["douchebag"] = "fool", ["douchebags"] = "fools",
-	["scumbag"] = "fool", ["scumbags"] = "fools",
+	["scumbag"] = "dutty dog", ["scumbags"] = "dutty dogs",
 	["dickhead"] = "dung-head", ["dickheads"] = "dung-heads",
 	["pussy"] = "scaredy-raptor", ["pussies"] = "scaredy-raptors",
 
 	["ass"] = "backside", ["asses"] = "backsides",
-	["asshole"] = "fool", ["assholes"] = "fools",
-	["arsehole"] = "fool", ["arseholes"] = "fools",
-	["dumbass"] = "dumb fool", ["dumbasses"] = "dumb fools", ["jackass"] = "dumb fool",
-	["asshat"] = "dumb fool", ["smartass"] = "smart mout'", ["badass"] = "mighty fierce",
+	["asshole"] = "dutty fool", ["assholes"] = "dutty fools",
+	["arsehole"] = "dutty fool", ["arseholes"] = "dutty fools",
+	-- couillon (coo-yon) is a Cajun fool
+	["dumbass"] = "couillon", ["dumbasses"] = "couillons", ["jackass"] = "couillon",
+	["asshat"] = "couillon", ["smartass"] = "smart mout'", ["badass"] = "mighty fierce",
 
 	-- oaths
 	["jesus"] = "spirits", ["christ"] = "spirits",
 
 	-- chat shorthand
-	["wtf"] = "wha' da hex", ["wth"] = "wha' da hex", ["stfu"] = "shut ya mout'",
+	["wtf"] = "wha' da hex", ["wth"] = "wha' da hex", ["stfu"] = "hush ya mout'",
 	["gtfo"] = "go see Bwonsamdi", ["ffs"] = "for da Loa's sake",
-	["omg"] = "by da Loa", ["omfg"] = "by da Loa",
+	["omg"] = "Loa ha' mercy", ["omfg"] = "Loa ha' mercy",
 }
 
 -- Words that come after "going to" or "got to" when it is a trip, not a plan.
 local PLACES_AHEAD = "the a an my your his her their our this that these those da dat dis dem me ya"
 
--- Several words that become one troll word. The longest match wins.
+-- Several words that become one troll saying. The longest match wins, so
+-- "hello friend" is "'ey mon" while "hello" on its own is just "'ey".
 --   vocab     = true: only while "Troll words" is switched on
 --   notBefore = words that stop the phrase when they come next (a word
 --               with a capital letter, such as a place, always does)
+--   needsNext = true: only when another word follows
 L.phrases = {
+	-- greetings
+	{ "hello friend", "'ey mon" },
+	{ "hi friend", "'ey mon" },
+	{ "hey friend", "'ey mon" },
+	{ "hello my friend", "'ey mon" },
+	{ "hi my friend", "'ey mon" },
+	{ "hey my friend", "'ey mon" },
+	{ "hello man", "'ey mon" },
+	{ "hi man", "'ey mon" },
+	{ "hey man", "'ey mon" },
+	{ "hey buddy", "'ey mon" },
+	{ "hey dude", "'ey mon" },
+	{ "hello there", "'ey mon" },
+	{ "hi there", "'ey mon" },
+	{ "hey there", "'ey mon" },
+	{ "hello friends", "'ey, all o' ya" },
+	{ "hi friends", "'ey, all o' ya" },
+	{ "hey friends", "'ey, all o' ya" },
+	{ "hello everyone", "'ey, all o' ya" },
+	{ "hi everyone", "'ey, all o' ya" },
+	{ "hey everyone", "'ey, all o' ya" },
+	{ "hello everybody", "'ey, all o' ya" },
+	{ "hi everybody", "'ey, all o' ya" },
+	{ "hey everybody", "'ey, all o' ya" },
+	{ "hello all", "'ey, all o' ya" },
+	{ "hi all", "'ey, all o' ya" },
+	{ "hey all", "'ey, all o' ya" },
+	{ "hello guys", "'ey, all o' ya" },
+	{ "hi guys", "'ey, all o' ya" },
+	{ "hey guys", "'ey, all o' ya" },
+	{ "good morning", "mornin', mon" },
+	{ "good afternoon", "'ey mon" },
+	{ "good evening", "evenin', mon" },
+	{ "good night", "sleep good, mon" },
+	{ "good morning everyone", "mornin', all o' ya" },
+	{ "good morning everybody", "mornin', all o' ya" },
+	{ "good morning all", "mornin', all o' ya" },
+	{ "good morning guys", "mornin', all o' ya" },
+	{ "good morning friends", "mornin', all o' ya" },
+	{ "good afternoon everyone", "'ey, all o' ya" },
+	{ "good afternoon everybody", "'ey, all o' ya" },
+	{ "good afternoon all", "'ey, all o' ya" },
+	{ "good afternoon guys", "'ey, all o' ya" },
+	{ "good afternoon friends", "'ey, all o' ya" },
+	{ "good evening everyone", "evenin', all o' ya" },
+	{ "good evening everybody", "evenin', all o' ya" },
+	{ "good evening all", "evenin', all o' ya" },
+	{ "good evening guys", "evenin', all o' ya" },
+	{ "good evening friends", "evenin', all o' ya" },
+	{ "good night everyone", "sleep good, all o' ya" },
+	{ "good night everybody", "sleep good, all o' ya" },
+	{ "good night all", "sleep good, all o' ya" },
+	{ "good night guys", "sleep good, all o' ya" },
+	{ "good night friends", "sleep good, all o' ya" },
+	{ "good job everyone", "big up, all o' ya" },
+	{ "good job everybody", "big up, all o' ya" },
+	{ "good job all", "big up, all o' ya" },
+	{ "good job guys", "big up, all o' ya" },
+	{ "good job friends", "big up, all o' ya" },
+	{ "great job everyone", "big up, all o' ya" },
+	{ "great job everybody", "big up, all o' ya" },
+	{ "great job all", "big up, all o' ya" },
+	{ "great job guys", "big up, all o' ya" },
+	{ "great job friends", "big up, all o' ya" },
+	{ "nice job everyone", "big up, all o' ya" },
+	{ "nice job everybody", "big up, all o' ya" },
+	{ "nice job all", "big up, all o' ya" },
+	{ "nice job guys", "big up, all o' ya" },
+	{ "nice job friends", "big up, all o' ya" },
+	{ "well done everyone", "big up, all o' ya" },
+	{ "well done everybody", "big up, all o' ya" },
+	{ "well done all", "big up, all o' ya" },
+	{ "well done guys", "big up, all o' ya" },
+	{ "well done friends", "big up, all o' ya" },
+	{ "nice work everyone", "big up, all o' ya" },
+	{ "nice work everybody", "big up, all o' ya" },
+	{ "nice work all", "big up, all o' ya" },
+	{ "nice work guys", "big up, all o' ya" },
+	{ "nice work friends", "big up, all o' ya" },
+	{ "take care everyone", "walk good, all o' ya" },
+	{ "take care everybody", "walk good, all o' ya" },
+	{ "take care all", "walk good, all o' ya" },
+	{ "take care guys", "walk good, all o' ya" },
+	{ "take care friends", "walk good, all o' ya" },
+	{ "thank you everyone", "tank ya, all o' ya" },
+	{ "thank you everybody", "tank ya, all o' ya" },
+	{ "thank you all", "tank ya, all o' ya" },
+	{ "thank you guys", "tank ya, all o' ya" },
+	{ "thank you friends", "tank ya, all o' ya" },
+	{ "thanks everyone", "tanks, all o' ya" },
+	{ "thanks everybody", "tanks, all o' ya" },
+	{ "thanks all", "tanks, all o' ya" },
+	{ "thanks guys", "tanks, all o' ya" },
+	{ "thanks friends", "tanks, all o' ya" },
+	-- how are things (wah gwaan is Jamaican for what's going on)
+	{ "what's up", "wah gwaan" },
+	{ "what is up", "wah gwaan" },
+	{ "what's going on", "wah gwaan" },
+	{ "what is going on", "wah gwaan" },
+	{ "what's happening", "wah gwaan" },
+	{ "what is happening", "wah gwaan" },
+	{ "what's new", "wah gwaan" },
+	{ "how are you", "how ya keepin'" },
+	{ "how are you doing", "how ya keepin'" },
+	{ "how you doing", "how ya keepin'" },
+	{ "how's it going", "how ya keepin'" },
+	{ "how is it going", "how ya keepin'" },
+	{ "how are things", "how ya keepin'" },
+	{ "how have you been", "how ya keepin'" },
+	{ "i'm fine", "me good, mon" },
+	{ "i'm good", "me good, mon" },
+	{ "i'm okay", "me good, mon" },
+	{ "i'm ok", "me good, mon" },
+	{ "i'm alright", "me good, mon" },
+	{ "i am fine", "me good, mon" },
+	{ "i am good", "me good, mon" },
+	{ "i am okay", "me good, mon" },
+	-- goodbye
+	{ "see you later", "lata, mon" },
+	{ "see ya later", "lata, mon" },
+	{ "see you soon", "lata, mon" },
+	{ "take care", "walk good" },
+	{ "bye bye", "walk good" },
+	{ "rest in peace", "walk wit' da Loa" },
+	{ "be right back", "soon come" },
+	{ "be back soon", "soon come" },
+	{ "on my way", "soon come" },
+	{ "coming soon", "soon come" },
+	{ "i'll be right back", "me soon come" },
+	{ "i will be right back", "me soon come" },
+	{ "i'll be back", "me soon come" },
+	-- thanks, and well done
+	{ "thank you", "tank ya" },
+	{ "thank you very much", "tank ya plenty" },
+	{ "thank you so much", "tank ya plenty" },
+	{ "thanks so much", "tank ya plenty" },
+	{ "thanks a lot", "tank ya plenty" },
+	{ "thanks a bunch", "tank ya plenty" },
+	{ "many thanks", "tank ya plenty" },
+	{ "thank god", "tank da Loa" },
+	{ "thank the gods", "tank da Loa" },
+	{ "god bless", "bless up" },
+	{ "god bless you", "bless up" },
+	{ "bless you", "bless up" },
+	{ "good job", "big up, mon" },
+	{ "great job", "big up, mon" },
+	{ "nice job", "big up, mon" },
+	{ "good work", "big up, mon" },
+	{ "great work", "big up, mon" },
+	{ "nice work", "big up, mon" },
+	{ "well done", "big up, mon" },
+	{ "nice one", "big up, mon" },
+	-- all good
+	{ "no problem", "no problem, mon" },
+	{ "not a problem", "no problem, mon" },
+	{ "no worries", "no problem, mon" },
+	{ "don't worry", "no worry ya head" },
+	{ "don't worry about it", "no worry 'bout it, mon" },
+	{ "do not worry about it", "no worry 'bout it, mon" },
+	{ "do not worry", "no worry ya head" },
+	{ "it's okay", "everyting irie" },
+	{ "it's ok", "everyting irie" },
+	{ "it's fine", "everyting irie" },
+	{ "it's alright", "everyting irie" },
+	{ "it's all good", "everyting irie" },
+	{ "all good", "everyting irie" },
+	{ "all is well", "everyting irie" },
+	{ "everything is fine", "everyting irie" },
+	{ "everything's fine", "everyting irie" },
+	{ "everything is okay", "everyting irie" },
+	{ "everything's okay", "everyting irie" },
+	{ "everything is alright", "everyting irie" },
+	{ "everything's alright", "everyting irie" },
+	{ "everything is good", "everyting irie" },
+	{ "everything's good", "everyting irie" },
+	-- take it easy (pass a good time is Louisiana for have fun)
+	{ "calm down", "cool ya head" },
+	{ "chill out", "cool ya head" },
+	{ "cool down", "cool ya head" },
+	{ "settle down", "cool ya head" },
+	{ "take it easy", "tek it easy" },
+	{ "have fun", "pass a good time" },
+	{ "have a good time", "pass a good time" },
+	{ "enjoy yourself", "pass a good time" },
+	{ "enjoy yourselves", "pass a good time" },
+	{ "hurry up", "quick-quick" },
+	{ "be careful", "mind yaself" },
+	{ "watch out", "mind yaself" },
+	{ "watch out for", "mind" },
+	{ "look out for", "mind" },
+	{ "look out", "mind yaself" },
+	{ "watch yourself", "mind yaself" },
+	{ "listen to me", "hear me now" },
+	{ "listen up", "hear me now" },
+	{ "hear me out", "hear me now" },
+	{ "shut up", "hush ya mout'" },
+	{ "never mind", "no mind dat" },
+	{ "look at", "look 'pon" },
+	{ "for real", "fi real" },
+	{ "are you serious", "fi real" },
+	{ "are you kidding", "fi real" },
+	{ "are you kidding me", "fi real" },
+	{ "you're right", "ya right, mon" },
+	{ "you are right", "ya right, mon" },
+	{ "little by little", "likkle by likkle" },
+	{ "bit by bit", "likkle by likkle" },
+	{ "step by step", "likkle by likkle" },
+	-- questions, the short way
+	{ "what happened", "wha' happen" },
+	{ "what do you", "wha' ya" },
+	{ "what are you", "wha' ya" },
+	{ "where are you", "where ya at" },
+	{ "where are you going", "where ya goin'" },
+	{ "who are you", "who ya be" },
+	-- run together
 	{ "going to", "gonna", notBefore = PLACES_AHEAD },
 	{ "want to", "wanna" },
 	{ "got to", "gotta", notBefore = PLACES_AHEAD },
@@ -192,14 +440,19 @@ L.phrases = {
 	{ "kind of", "kinda" },
 	{ "sort of", "sorta" },
 	{ "out of", "outta" },
-	{ "a lot of", "lotsa" },
-	{ "lots of", "lotsa" },
-	{ "lot of", "lotsa" },
+	{ "a lot of", "nuff" },
+	{ "lots of", "nuff" },
+	{ "lot of", "nuff" },
+	{ "a lot", "nuff" },
+	{ "so much", "nuff" },
+	{ "very much", "plenty" },
 	{ "give me", "gimme" },
 	{ "let me", "lemme" },
 	{ "come on", "c'mon" },
 	{ "don't know", "dunno" },
 	{ "do not know", "dunno" },
+	-- "I am ready" is "me ready", the way "I'm ready" is
+	{ "i am", "me", needsNext = true },
 	{ "is not", "ain't" },
 	{ "are not", "ain't" },
 	{ "am not", "ain't" },
@@ -207,21 +460,19 @@ L.phrases = {
 	{ "has not", "ain't" },
 	{ "was not", "wasn't" },
 	{ "were not", "wasn't" },
-	{ "do not", "don't" },
-	{ "does not", "don't" },
-	{ "did not", "didn't" },
+	{ "do not", "no" },
+	{ "does not", "no" },
+	{ "did not", "neva" },
 	{ "will not", "won't" },
 	{ "can not", "can't" },
-	{ "thank you", "tank ya" },
 	{ "excuse me", "'scuse me" },
-	{ "shut up", "shut ya mout'" },
-	{ "what's up", "wassup" },
-	{ "what is up", "wassup" },
-	{ "how are you", "how ya doin'" },
 	{ "you guys", "all o' ya" },
 	{ "you all", "all o' ya" },
 	{ "y'all", "all o' ya" },
-	{ "see you later", "lata, mon" },
+	-- already troll: saying them twice changes nothing
+	{ "tank ya", "tank ya" },
+	{ "tank ya plenty", "tank ya plenty" },
+	{ "tank da loa", "tank da Loa" },
 
 	{ "go away", "go see Bwonsamdi", vocab = true },
 	{ "get lost", "go see Bwonsamdi", vocab = true },
@@ -241,8 +492,8 @@ L.phrases = {
 	{ "hell yeah", "ya, mon", vocab = true },
 	{ "hell yes", "ya, mon", vocab = true },
 	{ "hell no", "no way, mon", vocab = true },
-	{ "shut the fuck up", "shut ya hexed mout'", vocab = true },
-	{ "shut the hell up", "shut ya hexed mout'", vocab = true },
+	{ "shut the fuck up", "hush ya hexed mout'", vocab = true },
+	{ "shut the hell up", "hush ya hexed mout'", vocab = true },
 	{ "screw you", "hex ya", vocab = true },
 	{ "screw it", "hex it", vocab = true },
 	{ "screw this", "hex dis", vocab = true },
@@ -255,14 +506,18 @@ L.phrases = {
 	{ "give a shit", "give a hex", vocab = true },
 	{ "give a crap", "give a hex", vocab = true },
 	{ "no shit", "no lie, mon", vocab = true },
-	{ "oh shit", "oh hex", vocab = true },
-	{ "holy shit", "Loa preserve us", vocab = true },
-	{ "holy crap", "Loa preserve us", vocab = true },
-	{ "holy fuck", "Loa preserve us", vocab = true },
-	{ "holy hell", "Loa preserve us", vocab = true },
-	{ "oh my god", "by da Loa", vocab = true },
-	{ "oh my gosh", "by da Loa", vocab = true },
-	{ "jesus christ", "spirits above", vocab = true },
+	-- cho! is what a Jamaican says when things go wrong
+	{ "oh shit", "cho", vocab = true },
+	{ "oh crap", "cho", vocab = true },
+	{ "oh damn", "cho", vocab = true },
+	-- tonnè! (thunder!) is the Haitian oath
+	{ "holy shit", "tunda an' lightnin'", vocab = true },
+	{ "holy crap", "tunda an' lightnin'", vocab = true },
+	{ "holy fuck", "tunda an' lightnin'", vocab = true },
+	{ "holy hell", "tunda an' lightnin'", vocab = true },
+	{ "oh my god", "Loa ha' mercy", vocab = true },
+	{ "oh my gosh", "Loa ha' mercy", vocab = true },
+	{ "jesus christ", "Loa ha' mercy", vocab = true },
 	{ "god damn it", "hex it", vocab = true },
 	{ "god dammit", "hex it", vocab = true },
 	{ "god damn", "Loa-cursed", vocab = true },
@@ -494,6 +749,9 @@ L.jargon = [[
 	deadmines uldaman zulfarrak warstomp bloodlust windfury frostbolt berserking
 
 	mon ya da dis dat dese dose dem dey dere den dan wit widout widin tink tinkin
+	likkle fren frens gyal gyals wah gwaan irie overstand overstood nuff dutty eediot
+	couillon couillons bredren tek mek aright cho tunda lightnin garontee cher dawlin
+	mais ayibobo pon yaself keepin evenin mornin foolishness fi poo yie hein
 	ting tings nuttin someting anyting everyting udda uddas anudda brudda bruddas
 	mudda fadda togedda yaself yaselves meself deirs lil troo trow wassup bot
 	berserka preacha backstabba spell slinga flinga dabbla walka hugga tama stabby
@@ -516,13 +774,13 @@ L.jargon = [[
 
 L.flourishes = {
 	-- in front of any message
-	openers = { "Hey, mon!", "Listen up, mon.", "Ah, mon.", "Eh, mon.", "Oh ho!", "Ya see..." },
-	-- at the end of a plain statement
-	statements = { ", mon", ", ya know", ", ya hear", ", I tell ya", ", an' dat be dat", ", ya mon" },
+	openers = { "'Ey, mon!", "Hear me now.", "Wah gwaan!", "Ah, mon.", "Listen up, mon.", "Ya see..." },
+	-- at the end of a plain statement ("seen" is Jamaican for understood)
+	statements = { ", mon", ", ya hear", ", seen", ", fi real", ", an' dat be dat", ", ya mon" },
 	-- at the end of a question
-	questions = { ", mon", ", eh", ", ya hear", ", eh, mon" },
+	questions = { ", mon", ", eh", ", ya hear", ", seen" },
 	-- at the end of something shouted with !
-	shouts = { ", mon", "! Ya, mon", "! Stay away from da voodoo", "! Spirits be wit' us" },
+	shouts = { ", mon", "! Ya, mon", "! Stay away from da voodoo", "! Big up" },
 }
 
 ---------------------------------------------------------------------------
@@ -567,31 +825,34 @@ L.voices = {
 
 	sistah = {
 		name = "Sistah",
-		about = "A Darkspear sistah: sharp tongue, sharper glaive. She ain't got time for fools, mon.",
+		about = "A Darkspear sistah wit' a bayou drawl: sharp tongue, sharper glaive. She ain't got time for fools, cher.",
 		chance = 40,
 		flourishes = {
-			openers = { "Listen 'ere, sugar.", "Oh, honey...", "Mmhmm.", "Don't make me come over dere!", "Ah-ah-ah." },
-			statements = { ", sugar", ", mon", ", an' dat be dat", ", don't be testin' me", ", ya hear" },
-			questions = { ", sugar", ", mon", ", or do I gotta do it meself", ", hmm" },
-			shouts = { "! Outta me way", ", ya big lump", "! Mind ya tusks", "! Spirits take ya" },
+			openers = { "Listen 'ere, cher.", "Oh, sugar...", "Mmhmm.", "Don't make me come over dere!", "Mon Dieu." },
+			statements = { ", cher", ", mon", ", an' dat be dat", ", I garontee", ", ya hear" },
+			questions = { ", cher", ", mon", ", or do me gotta do it meself", ", hein" },
+			shouts = { "! Outta me way", ", ya big couillon", "! Mind ya tusks", "! Poo-yie" },
 		},
 		words = {
-			["sister"] = "sistah", ["sisters"] = "sistahs", ["girl"] = "gal", ["girls"] = "gals",
-			["dear"] = "sugar", ["honey"] = "sugar", ["sweetie"] = "sugar", ["sweetheart"] = "sugar",
+			["sister"] = "sistah", ["sisters"] = "sistahs",
+			["dear"] = "cher", ["honey"] = "sugar", ["sweetie"] = "sugar", ["sweetheart"] = "cher",
+			["darling"] = "dawlin'", ["baby"] = "bebe", ["babe"] = "bebe",
 		},
 	},
 
 	witchdoctor = {
 		name = "Witch Doctor",
-		about = "A witch doctor: hexes, brews an' bones. Stay away from da voodoo, mon.",
+		about = "A witch doctor: hexes, brews, bones an' gris-gris. Stay away from da voodoo, mon.",
 		chance = 40,
 		flourishes = {
-			openers = { "Da spirits be sayin'...", "Hmm, da bones tell me...", "Heh heh heh.", "Come closer, mon.", "Ah, da voodoo be strong today." },
-			statements = { ", da spirits say so", ", stay away from da voodoo", ", heh heh", ", or I hex ya", ", mon" },
-			questions = { ", ya want a hex", ", or should I ask da bones", ", mon", ", eh" },
-			shouts = { "! Da voodoo be strong", ", heh heh heh", "! Hex 'em", "! Bwonsamdi be watchin'" },
+			openers = { "Da spirits be sayin'...", "Hmm, da bones tell me...", "Heh heh heh.", "Come closer, mon.", "Ayibobo!" },
+			statements = { ", da spirits say so", ", stay away from da voodoo", ", heh heh", ", or me hex ya", ", mon" },
+			questions = { ", ya want a hex", ", or should me ask da bones", ", mon", ", eh" },
+			shouts = { "! Da voodoo be strong", ", heh heh heh", "! Ayibobo", "! Bwonsamdi be watchin'" },
 		},
 		words = {
+			-- ayibobo is the Haitian Vodou amen
+			["amen"] = "ayibobo", ["hallelujah"] = "ayibobo",
 			["potion"] = "brew", ["potions"] = "brews", ["poison"] = "nasty brew", ["poisons"] = "nasty brews",
 			["spell"] = "juju", ["spells"] = "juju", ["doll"] = "voodoo doll", ["dolls"] = "voodoo dolls",
 			["heal"] = "patch", ["healed"] = "patched", ["healing"] = "patchin'", ["heals"] = "patchin'",
@@ -605,7 +866,7 @@ L.voices = {
 		alwaysMon = true,
 		flourishes = {
 			openers = { "Time ta hunt!", "Heh, fresh meat.", "Ya hear dat?", "Me spear be hungry.", "Who be first?" },
-			statements = { ", an' I be takin' dey head", ", fresh meat", ", heh", ", for da trophy wall", ", mon" },
+			statements = { ", an' me takin' dey head", ", fresh meat", ", heh", ", fa da trophy wall", ", mon" },
 			questions = { ", who be next", ", ya want ta lose ya head", ", mon", ", eh" },
 			shouts = { "! Heads for da wall", "! Kill 'em all", ", fresh meat", "! Nobody escape" },
 		},
@@ -624,7 +885,7 @@ L.voices = {
 			openers = { "Da shadows be speakin'.", "Patience.", "Da Loa be watchin'.", "Hmm.", "Walk careful now." },
 			statements = { ", so say da Loa", ", in time", ", da shadows know", ", be patient", ", mon" },
 			questions = { ", or do da shadows lie", ", ya feel it too", ", mon", ", hmm" },
-			shouts = { "! Da Loa be wit' us", "! Strike from da shadows", ", for da Darkspear", "! Spirits guide me spear" },
+			shouts = { "! Da Loa be wit' us", "! Strike from da shadows", ", fa da Darkspear", "! Spirits guide me spear" },
 		},
 		words = {
 			["luck"] = "fate", ["lucky"] = "blessed", ["unlucky"] = "cursed by fate",

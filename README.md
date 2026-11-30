@@ -2,16 +2,16 @@
 
 Talk like a true troll, mon.
 
-Juju is an addon for **World of Warcraft: Forever**, made for Troll characters on RP and RP-PvP realms. You type ordinary English into the chat box; what everyone else sees is how a Darkspear troll would say it.
+Juju is an addon for **World of Warcraft: Forever**, made for Troll characters on RP and RP-PvP realms. You type ordinary English into the chat box; what everyone else sees is how a Darkspear troll would say it, with a good helping of Caribbean and Louisiana creole, kept easy to read.
 
 | You type | Everyone sees |
 | --- | --- |
-| Hey man, the murlocs are coming through the water! | Hey mon, da murlocs be comin' troo da wata! |
-| I think we need a healer and more magic. | I tink we need a witch doctor an' more juju. |
-| What's going on? Where is the shaman? | Wha' be goin' on? Where be da spirit-walka? |
-| They said their brothers would help them. | Dey said dey bruddas would help dem. |
-| You're late, and the gods are angry. | Ya be late, an' da Loa be vexed. |
-| `/y` For the Horde! | For da Horde, mon! |
+| Hello friend, how are you doing today? | 'Ey mon, how ya keepin' today? |
+| I don't know what happened, I didn't see it. | Me dunno wha' happen, me neva see it. |
+| Don't worry about it, everything is fine. Let's go! | No worry 'bout it, mon, everyting irie. Mek we go! |
+| Be careful, there are trolls in the forest and they are very angry. | Mind yaself, dere be trolls in da forest an' dey be real vexed. |
+| Hey guys, what's up? I'm going to the Crossroads. | 'Ey, all o' ya, wah gwaan? Me goin' ta da Crossroads. |
+| `/y` For the Horde! | Fa da Horde, mon! |
 
 Juju is the sister addon of [Krump](https://github.com/Azrolicious/Krump), which does the same for Orcs. The two can be installed together (see [Juju and Krump together](#juju-and-krump-together)).
 
@@ -26,12 +26,45 @@ Juju switches itself on for Troll characters and stays off for everyone else. To
 
 ## How a troll talks
 
-Juju's troll is built from the way trolls talk in the game itself, from Sen'jin Village to Zul'Gurub:
+Juju's troll starts from the way trolls talk in the game itself, from Sen'jin Village to Zul'Gurub, and borrows from three real creoles: Jamaican patois most of all, with Haitian and Louisiana creole for flavour. Everything stays readable for players who speak none of them.
 
 - **th** turns into **d** in the little pointing words (the, this, that, them, they, there: da, dis, dat, dem, dey, dere) and into **t** everywhere else (think, three, thing: tink, tree, ting). At the end of a word it is cut short: both, north, mouth become bot', nort', mout'. Between vowels it doubles: brother, weather, bother become brudda, wedda, bodda.
-- **Be** does for is, are and am, and for the 's of it's, that's and what's: "it's here" is "it be here". When the 's means has, it simply goes: "he's got" is "he got".
-- **You** is ya, **your** is ya too, **my** is me, **to** is ta, **man** is mon.
+- **Me** is I, as in Jamaican: "me tink so", "me ready". It only takes a capital at the start of a sentence.
+- **No** is don't and **neva** is didn't: "no touch dat", "me neva see it".
+- **Be** does for is and are, and for the 's of it's, that's and what's: "it be here". When the 's means has, it simply goes: "he's got" is "he got".
+- **You** is ya, **my** is me, **to** is ta, **for** is fa, **man** is mon, **friend** is fren, **little** is likkle, **very** is real, **let's** is mek we.
 - **-ing** loses its g (fightin', goin') and **-er** becomes **-a** (neva, betta, hunta).
+
+## Creole sayings
+
+Whole phrases are swapped for a saying, not word by word, so "hello friend" is "'ey mon" rather than "'ey fren". The longest match wins.
+
+| You type | Everyone sees | Where it comes from |
+| --- | --- | --- |
+| hello friend, hey man | 'ey mon | troll |
+| hello everyone, hey guys | 'ey, all o' ya | troll |
+| what's up, what's going on | wah gwaan | Jamaica |
+| how are you, how's it going | how ya keepin' | Jamaica |
+| it's okay, everything is fine | everyting irie | Jamaica |
+| no problem, no worries | no problem, mon | Jamaica |
+| don't worry | no worry ya head | Jamaica |
+| be right back, on my way | soon come | Jamaica |
+| goodbye, take care | walk good | Jamaica |
+| good job, well done | big up, mon | Jamaica |
+| thank you very much | tank ya plenty | Caribbean |
+| calm down, chill out | cool ya head | Caribbean |
+| be careful, watch out | mind yaself | Caribbean |
+| listen to me, listen up | hear me now | Caribbean |
+| shut up | hush ya mout' | Caribbean |
+| little by little | likkle by likkle | Jamaica |
+| for real, are you serious | fi real | Jamaica |
+| what happened | wha' happen | Jamaica |
+| where are you | where ya at | New Orleans |
+| have fun | pass a good time | Louisiana |
+| a lot of | nuff | Jamaica |
+| good morning, good night | mornin', mon / sleep good, mon | Caribbean |
+
+These are always on, like the accent. The full list is in `Lexicon.lua` under `L.phrases`, and Ya Own Juju can add your own.
 
 ## Using it
 
@@ -92,9 +125,13 @@ With **Troll words** on (it is, to begin with), Juju swaps in words a troll woul
 | angry, annoyed | vexed |
 | potion | brew |
 | beer, ale | grog |
-| idiot, moron | fool |
+| charm, amulet | gris-gris (a New Orleans voodoo charm) |
+| idiot, moron | eediot |
+| stupid | fool-fool |
+| small, tiny | likkle |
 | coward | scaredy-raptor |
-| awesome, amazing | mighty fine |
+| awesome | irie |
+| amazing, excellent | mighty fine |
 
 Switch it off and only the accent is left. The list is in `Lexicon.lua` under `L.vocab`.
 
@@ -110,7 +147,7 @@ Party talk gets troll names for every class and role, while **Troll words** is o
 
 | You type | Everyone sees |
 | --- | --- |
-| LFM tank and healer for Ragefire Chasm, need dps too | LFM meat shield an' witch doctor for Ragefire Chasm, need dps too |
+| LFM tank and healer for Ragefire Chasm, need dps too | LFM meat shield an' witch doctor fa Ragefire Chasm, need dps too |
 | our priest died, can a shaman or druid heal? | our preacha died, can a spirit-walka or bear-hugga mend? |
 | rogues and hunters on the left, warriors in front | backstabbas an' beast-tamas on da left, berserkas in front |
 | the mage is out of mana | da juju-flinga be outta mana |
@@ -124,9 +161,9 @@ Creature names get the troll accent, while players' names are left alone:
 
 | You type | Everyone sees |
 | --- | --- |
-| Let's go kill Hogger | Let's go kill Hogga |
+| Let's go kill Hogger | Mek we go kill Hogga |
 | the Harvest Watchers are tough | da Harvest Watchas be tough |
-| watch out for the Cursed Raptor | watch out for da Hexed Raptor |
+| watch out for the Cursed Raptor | mind da Hexed Raptor |
 | Elder Mottled Boars everywhere | Elda Mottled Boars everywhere |
 
 Juju learns which names are creatures in two ways:
@@ -152,16 +189,18 @@ Juju knows the game's own zones, cities and dungeons, Questie's list of about 2,
 
 ## Swearing
 
-Real-world curse words break the mood, so with **Troll words** on they come out as troll ones. A troll puts a *hex* on what he hates, anyone he does not like is a *fool* (or a *hyena*), and the rest is *raptor dung*. Tell someone to get lost and they are sent to see Bwonsamdi.
+Real-world curse words break the mood, so with **Troll words** on they come out as troll and creole ones. A troll puts a *hex* on what he hates, anyone he does not like is a *dutty fool*, a *couillon* (Cajun for a fool) or a *hyena*, nonsense is *pure foolishness*, and the rest is *raptor dung*. When things go wrong a troll says *cho!* like a Jamaican, or swears by thunder like a Haitian. Tell someone to get lost and they are sent to see Bwonsamdi.
 
 | You type | Everyone sees |
 | --- | --- |
 | What the fuck is that? | Wha' da hex be dat? |
 | Shit, they are coming! | Raptor dung, dey be comin'! |
-| Fuck off, you stupid bitch | Go see Bwonsamdi, ya stupid hyena |
-| Holy shit, look at that | Loa preserve us, look at dat |
-| shut the fuck up | shut ya hexed mout' |
-| wtf was that | wha' da hex was dat |
+| Oh shit, the boss is coming. | Cho, da boss be comin'. |
+| Holy shit, look at that | Tunda an' lightnin', look 'pon dat |
+| Oh my god, what a mess | Loa ha' mercy, wha' a mess |
+| That's bullshit, you stupid idiot. | Dat be pure foolishness, ya fool-fool eediot. |
+| That asshole took my loot, what a dumbass. | Dat dutty fool took me loot, wha' a couillon. |
+| shut the fuck up | hush ya hexed mout' |
 
 - Spellings meant to get round a filter are understood too: `fk`, `fking`, `f**k`, `sh*t`, `b1tch`, `a$$`.
 - So is chat shorthand: `wtf`, `stfu`, `ffs`, `omg`.
@@ -220,10 +259,10 @@ Each character can be a different kind of troll. Pick one with the **Voice** but
 
 | Voice | What it is like | For example |
 | --- | --- | --- |
-| Darkspear | A laid-back Darkspear troll from the Echo Isles. | Hey, mon! We need more juju. |
-| Sistah | Sharp tongue, sharper glaive. No time for fools. | Listen 'ere, sugar. We need more juju. |
-| Witch Doctor | Hexes, brews and bones. | Da spirits be sayin'... We need more juju. |
-| Headhunter | Loves a good hunt and a better trophy. Every yell ends with mon! | We need more juju, an' I be takin' dey head. |
+| Darkspear | A laid-back Darkspear troll from the Echo Isles. | 'Ey, mon! We need more juju. |
+| Sistah | Sharp tongue, sharper glaive, and a Louisiana drawl: cher, Mon Dieu, I garontee. | Listen 'ere, cher. We need more juju. |
+| Witch Doctor | Hexes, brews, bones and gris-gris. Shouts the Haitian Vodou "Ayibobo!" | Da spirits be sayin'... We need more juju. |
+| Headhunter | Loves a good hunt and a better trophy. Every yell ends with mon! | We need more juju, an' me takin' dey head. |
 | Shadow Hunter | Calm, quiet and close to the Loa. Talks in riddles. | Where be da witch doctor, or do da shadows lie? |
 | Zandalari | Old, proud and sure the Zandalari are the finest trolls. | Where be da witch doctor, lesser troll? |
 
@@ -235,12 +274,12 @@ Switch on **Troll flourishes** in the settings (or type `/juju flourishes`) and 
 
 | You type | Might come out as |
 | --- | --- |
-| We need more magic. | Hey, mon! We need more juju. |
+| We need more magic. | 'Ey, mon! We need more juju. |
 | We need more magic. | We need more juju, mon. |
 | Where is the healer? | Where be da witch doctor, mon? |
-| For the Horde! | For da Horde! Ya, mon! |
+| For the Horde! | Fa da Horde! Ya, mon! |
 
-The preview above the chat line shows exactly what will be sent, flourish and all, so there are no surprises when you press Enter. Emotes, single words and lines that already say "mon" or start with "hey" are left alone, and nothing is ever added after an `((OOC))` remark or an `*action*` at the end of a line.
+The preview above the chat line shows exactly what will be sent, flourish and all, so there are no surprises when you press Enter. Emotes, single words and lines that already say "mon" or start with "'ey" are left alone, and nothing is ever added after an `((OOC))` remark or an `*action*` at the end of a line.
 
 The openers and closers are listed in `Lexicon.lua` under `L.flourishes`, if you want to add your own.
 
@@ -250,7 +289,7 @@ If you use [Questie](https://github.com/Questie/Questie) and have it announce qu
 
 | Questie would say | With Juju |
 | --- | --- |
-| Kobold Vermin slain: 10/10 for [Kobold Camp Cleanup]! | Dat be 10/10 Kobold Vermin slain for [Kobold Camp Cleanup]! |
+| Kobold Vermin slain: 10/10 for [Kobold Camp Cleanup]! | Dat be 10/10 Kobold Vermin slain fa [Kobold Camp Cleanup]! |
 | Picked up [Demon Scarred Cloak] which starts [quest]! | Found [Demon Scarred Cloak], it start [quest]! |
 | Quest Accepted: [quest] | New job, mon: [quest] |
 | Quest Completed: [quest] | Dis job be done: [quest] |
@@ -270,9 +309,9 @@ Juju works out what you meant before turning it into troll, so typing fast does 
 
 | You type | Everyone sees |
 | --- | --- |
-| Im gonna kill teh murlocs, dont wory abuot it | I be gonna kill da murlocs, don't worry 'bout it |
-| thats not waht i siad, u r a coward | dat be not wha' I said, ya be a scaredy-raptor |
-| don;t touch that, it;s mine | don't touch dat, it be mine |
+| Im gonna kill teh murlocs, dont wory abuot it | Me gonna kill da murlocs, no worry 'bout it, mon |
+| thats not waht i siad, u r a coward | dat be not wha' me said, ya be a scaredy-raptor |
+| don;t touch that, it;s mine | no touch dat, it be mine |
 | we need more fihgters, the allaince is coming | we need more fightas, da alliance be comin' |
 
 - **Contractions without the apostrophe** (dont, im, thats, doesnt, hasnt, youre) and the `;` key hit instead of `'` are always understood.
@@ -288,7 +327,7 @@ Under Options > AddOns > Juju:
 - **Talk like a troll on this character.** The main switch, remembered per character.
 - **Voice on this character.** Darkspear, Sistah, Witch Doctor, Headhunter, Shadow Hunter or Zandalari.
 - **Troll words.** On: magic is juju, luck is mojo, the gods are da Loa, and classes get troll names. Off: accent only (`da`, `wit'`, `tink`, `fightin'`).
-- **Troll flourishes.** Now and then adds a "Hey, mon!" in front or a ", ya hear" at the end. Off to begin with.
+- **Troll flourishes.** Now and then adds a "'Ey, mon!" or "Wah gwaan!" in front, or a ", ya hear" or ", seen" at the end. Off to begin with.
 - **Jujuify creature names.** Hogger becomes Hogga. Players' names are still left alone.
 - **Jujuify place names.** Thunder Bluff becomes Tunda Bluff.
 - **Questie announcements in troll.** If you use Questie, its party announcements are said in troll.
@@ -322,7 +361,7 @@ This needs Krump 1.15.1 or later.
 ## What Juju leaves alone
 
 - Item, spell and quest links, raid markers such as `{skull}`, and web addresses.
-- Emotes, apart from speech in `"double quotes"`. `/e grunts, "What do you want?"` becomes `grunts, "Wha' do ya want?"`.
+- Emotes, apart from speech in `"double quotes"`. `/e grunts, "What do you want?"` becomes `grunts, "Wha' ya want?"`.
 - The names of you, your target, your group and anyone who has spoken near you recently.
 - Zandali and Orcish (`Zul'jin`, `Lok'tar ogar`, `Zug zug`), slash commands and `!keys`-style addon commands.
 - Troll you type yourself. "Ya mon, dat be da ting" goes out just as you typed it.

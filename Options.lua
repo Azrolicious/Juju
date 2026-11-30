@@ -68,7 +68,7 @@ function ns.BuildOptions()
 		function(value) db.vocab = value end)
 
 	checkbox("JUJU_FLOURISH", "Troll flourishes",
-		"Now and then, about one message in three, adds a bit of troll: a \"Hey, mon!\" in front, or \", mon\", \", ya hear\" or \"! Stay away from da voodoo\" at the end. The preview above the chat line shows exactly what will be sent. Emotes and out-of-character remarks are left alone.",
+		"Now and then, about one message in three, adds a bit of troll: an \"'Ey, mon!\" or \"Wah gwaan!\" in front, or \", mon\", \", ya hear\" or \"! Stay away from da voodoo\" at the end. The preview above the chat line shows exactly what will be sent. Emotes and out-of-character remarks are left alone.",
 		ns.DEFAULTS.flourish,
 		function() return db.flourish end,
 		function(value) db.flourish = value end)

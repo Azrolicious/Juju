@@ -2,7 +2,7 @@
 ## Title: Juju
 ## Notes: Talk like a true troll, mon. Turns the English you type into troll speech before it is sent. Made for Troll characters on RP realms.
 ## Author: Azrolicious
-## Version: 1.2.0
+## Version: 1.2.1
 ## Category: Roleplay
 ## IconTexture: Interface\Icons\Racial_Troll_Berserk
 ## OptionalDeps: Questie

@@ -189,22 +189,29 @@ Juju knows the game's own zones, cities and dungeons, Questie's list of about 2,
 
 ## Swearing
 
-Real-world curse words break the mood, so with **Troll words** on they come out as troll and creole ones. A troll puts a *hex* on what he hates, anyone he does not like is a *dutty fool*, a *couillon* (Cajun for a fool) or a *hyena*, nonsense is *pure foolishness*, and the rest is *raptor dung*. When things go wrong a troll says *cho!* like a Jamaican, or swears by thunder like a Haitian. Tell someone to get lost and they are sent to see Bwonsamdi.
+Real-world curse words break the mood, so with **Troll words** on they come out as troll and creole ones. How strong the English is decides what comes out:
+
+- **The strong ones get Jamaica's own curses.** "What the fuck" is *wha' da bloodclaat*, "fucking" is *rassclaat*, a motherfucker is a *bloodclaat*, an asshole is a *bumbaclaat*, and "fuck you" or "kiss my ass" is *kiss me rass*.
+- **The milder ones stay troll.** A troll puts a *hex* on what he hates ("damn it" is *hex it*), anyone he does not like is a *dutty fool*, a *couillon* (Cajun for a fool) or a *hyena*, nonsense is *pure foolishness*, and the rest is *raptor dung*. When things go wrong he says *cho!* like a Jamaican, or swears by thunder like a Haitian. Tell someone to get lost and they are sent to see Bwonsamdi.
 
 | You type | Everyone sees |
 | --- | --- |
-| What the fuck is that? | Wha' da hex be dat? |
-| Shit, they are coming! | Raptor dung, dey be comin'! |
+| What the fuck is that? | Wha' da bloodclaat be dat? |
+| This fucking thing is broken | Dis rassclaat ting be broken |
+| That motherfucker took my loot | Dat bloodclaat took me loot |
+| You fucking asshole | Ya rassclaat bumbaclaat |
+| Fuck you! | Kiss me rass! |
+| Holy shit, look at that | Bumbaclaat, look 'pon dat |
+| shut the fuck up | hush ya bloodclaat mout' |
+| Holy crap, look at that | Tunda an' lightnin', look 'pon dat |
 | Oh shit, the boss is coming. | Cho, da boss be comin'. |
-| Holy shit, look at that | Tunda an' lightnin', look 'pon dat |
-| Oh my god, what a mess | Loa ha' mercy, wha' a mess |
+| Shit, they are coming! | Raptor dung, dey be comin'! |
 | That's bullshit, you stupid idiot. | Dat be pure foolishness, ya fool-fool eediot. |
-| That asshole took my loot, what a dumbass. | Dat dutty fool took me loot, wha' a couillon. |
-| shut the fuck up | hush ya hexed mout' |
+| Damn it, what the hell | Hex it, wha' da hex |
 
 - Spellings meant to get round a filter are understood too: `fk`, `fking`, `f**k`, `sh*t`, `b1tch`, `a$$`.
 - So is chat shorthand: `wtf`, `stfu`, `ffs`, `omg`.
-- Juju never makes a line ruder than you typed it. The typo fixer will not turn a slip of the finger into a curse word, and with troll words off nothing is spelled out.
+- Juju never makes a line ruder than you typed it: a curse only ever stands in for one you typed. The typo fixer will not turn a slip of the finger into a curse word, and with troll words off nothing is spelled out.
 - The list is in `Lexicon.lua` under `L.swears`. To change one word for yourself, use Ya Own Juju.
 
 ## Troll emotes

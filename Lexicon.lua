@@ -153,7 +153,9 @@ L.roles = {
 	["hunter"] = "beast-tama",
 }
 
--- Swearing. Real-world curse words break the mood, so they become troll ones:
+-- Swearing. Real-world curse words break the mood, so they become troll and
+-- Jamaican ones. The strong English words get the strong Jamaican curses
+-- (bloodclaat, rassclaat, bumbaclaat, rass); milder ones stay troll words:
 -- a hex is what a troll puts on a thing he hates, a fool is anyone he does
 -- not like, and raptor dung is what it sounds like. Used while "Troll words"
 -- is switched on, like the list above.
@@ -162,10 +164,10 @@ L.roles = {
 -- mistyped word into one of them (see Spell.lua), though common ways of
 -- spelling them are understood (see L.typos and L.disguised below).
 L.swears = {
-	["fuck"] = "hex", ["fucked"] = "hexed", ["fucking"] = "hexed", ["fuckin"] = "hexed",
-	["fucker"] = "fool", ["fuckers"] = "fools", ["fuckup"] = "mess", ["clusterfuck"] = "big mess",
+	["fuck"] = "hex", ["fucked"] = "hexed", ["fucking"] = "rassclaat", ["fuckin"] = "rassclaat",
+	["fucker"] = "bloodclaat", ["fuckers"] = "bloodclaats", ["fuckup"] = "mess", ["clusterfuck"] = "big mess",
 	["fuckwit"] = "fool",
-	["motherfucker"] = "hexed fool", ["motherfuckers"] = "hexed fools", ["motherfucking"] = "hexed",
+	["motherfucker"] = "bloodclaat", ["motherfuckers"] = "bloodclaats", ["motherfucking"] = "bloodclaat",
 
 	["shit"] = "raptor dung", ["shits"] = "raptor dung", ["shite"] = "raptor dung",
 	-- "pure foolishness" is how the Caribbean says nonsense
@@ -191,9 +193,9 @@ L.swears = {
 	["dickhead"] = "dung-head", ["dickheads"] = "dung-heads",
 	["pussy"] = "scaredy-raptor", ["pussies"] = "scaredy-raptors",
 
-	["ass"] = "backside", ["asses"] = "backsides",
-	["asshole"] = "dutty fool", ["assholes"] = "dutty fools",
-	["arsehole"] = "dutty fool", ["arseholes"] = "dutty fools",
+	["ass"] = "rass", ["asses"] = "rasses",
+	["asshole"] = "bumbaclaat", ["assholes"] = "bumbaclaats",
+	["arsehole"] = "bumbaclaat", ["arseholes"] = "bumbaclaats",
 	-- couillon (coo-yon) is a Cajun fool
 	["dumbass"] = "couillon", ["dumbasses"] = "couillons", ["jackass"] = "couillon",
 	["asshat"] = "couillon", ["smartass"] = "smart mout'", ["badass"] = "mighty fierce",
@@ -202,9 +204,9 @@ L.swears = {
 	["jesus"] = "spirits", ["christ"] = "spirits",
 
 	-- chat shorthand
-	["wtf"] = "wha' da hex", ["wth"] = "wha' da hex", ["stfu"] = "hush ya mout'",
+	["wtf"] = "wha' da bloodclaat", ["wth"] = "wha' da hex", ["stfu"] = "hush ya bloodclaat mout'",
 	["gtfo"] = "go see Bwonsamdi", ["ffs"] = "for da Loa's sake",
-	["omg"] = "Loa ha' mercy", ["omfg"] = "Loa ha' mercy",
+	["omg"] = "Loa ha' mercy", ["omfg"] = "bumbaclaat",
 }
 
 -- Words that come after "going to" or "got to" when it is a trip, not a plan.
@@ -484,17 +486,21 @@ L.phrases = {
 	{ "go to hell", "go see Bwonsamdi", vocab = true },
 	{ "pissed off", "vexed", vocab = true },
 	{ "what the hell", "wha' da hex", vocab = true },
-	{ "what the fuck", "wha' da hex", vocab = true },
+	{ "what the fuck", "wha' da bloodclaat", vocab = true },
 	{ "what the heck", "wha' da hex", vocab = true },
 	{ "the hell", "da hex", vocab = true },
-	{ "the fuck", "da hex", vocab = true },
+	{ "the fuck", "da bloodclaat", vocab = true },
 	{ "the heck", "da hex", vocab = true },
 	{ "hell yeah", "ya, mon", vocab = true },
 	{ "hell yes", "ya, mon", vocab = true },
 	{ "hell no", "no way, mon", vocab = true },
-	{ "shut the fuck up", "hush ya hexed mout'", vocab = true },
+	{ "shut the fuck up", "hush ya bloodclaat mout'", vocab = true },
 	{ "shut the hell up", "hush ya hexed mout'", vocab = true },
 	{ "screw you", "hex ya", vocab = true },
+	-- kiss me rass: Jamaican for screw you
+	{ "fuck you", "kiss me rass", vocab = true },
+	{ "kiss my ass", "kiss me rass", vocab = true },
+	{ "kiss me rass", "kiss me rass", vocab = true }, -- already Jamaican
 	{ "screw it", "hex it", vocab = true },
 	{ "screw this", "hex dis", vocab = true },
 	{ "screw that", "hex dat", vocab = true },
@@ -511,9 +517,10 @@ L.phrases = {
 	{ "oh crap", "cho", vocab = true },
 	{ "oh damn", "cho", vocab = true },
 	-- tonnè! (thunder!) is the Haitian oath
-	{ "holy shit", "tunda an' lightnin'", vocab = true },
+	{ "holy shit", "bumbaclaat", vocab = true },
 	{ "holy crap", "tunda an' lightnin'", vocab = true },
-	{ "holy fuck", "tunda an' lightnin'", vocab = true },
+	{ "holy fuck", "bumbaclaat", vocab = true },
+	{ "oh fuck", "bumbaclaat", vocab = true },
 	{ "holy hell", "tunda an' lightnin'", vocab = true },
 	{ "oh my god", "Loa ha' mercy", vocab = true },
 	{ "oh my gosh", "Loa ha' mercy", vocab = true },
@@ -751,6 +758,7 @@ L.jargon = [[
 	mon ya da dis dat dese dose dem dey dere den dan wit widout widin tink tinkin
 	likkle fren frens gyal gyals wah gwaan irie overstand overstood nuff dutty eediot
 	couillon couillons bredren tek mek aright cho tunda lightnin garontee cher dawlin
+	bumbaclaat bumbaclaats bloodclaat bloodclaats rassclaat rassclaats rass rasses
 	mais ayibobo pon yaself keepin evenin mornin foolishness fi poo yie hein
 	ting tings nuttin someting anyting everyting udda uddas anudda brudda bruddas
 	mudda fadda togedda yaself yaselves meself deirs lil troo trow wassup bot
